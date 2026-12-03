@@ -7,5 +7,6 @@ export const galleryPhotos = pgTable('gallery_photos', {
   type: text().notNull(),
   w: integer().notNull(),
   h: integer().notNull(),
+  bytes: integer(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });

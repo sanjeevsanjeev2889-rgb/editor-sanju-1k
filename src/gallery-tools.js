@@ -4,6 +4,10 @@ import {
 export { default as JSZip } from 'jszip';
 
 const byId = (id) => document.getElementById(id);
+const fileTypes = new Map([
+  ['jpg', 'image/jpeg'], ['jpeg', 'image/jpeg'], ['png', 'image/png'], ['webp', 'image/webp'], ['gif', 'image/gif'],
+  ['mp4', 'video/mp4'], ['webm', 'video/webm'],
+]);
 
 export async function openUpload(options) {
   const dialog = byId('upload-dialog');
@@ -17,7 +21,7 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
   const close = byId('upload-close');
   const loginForm = byId('owner-login');
   const resetForm = byId('owner-reset');
-  const uploadForm = byId('photo-upload');
+  const uploadForm = byId('media-upload');
   const email = byId('owner-email');
   const password = byId('owner-password');
   const album = byId('upload-album');
@@ -53,11 +57,11 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
 
   function showUploadForm(preview) {
     previewOnly = preview;
-    publish.textContent = preview ? 'Preview photos' : 'Publish photos';
+    publish.textContent = preview ? 'Preview selected files' : 'Publish selected files';
     signOut.hidden = preview;
     scope.textContent = preview
-      ? 'Preview only. Photos stay in this tab and disappear when you refresh.'
-      : 'Published photos are visible to anyone who visits the gallery.';
+      ? 'Preview only. Files stay in this tab and disappear when you refresh.'
+      : 'Published photos and videos are visible to anyone who visits the gallery.';
     showForm(uploadForm);
   }
 
@@ -92,7 +96,7 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
     const data = await response.json().catch(() => ({}));
     if (response.status === 503 && data.code === 'preview_only') {
       showUploadForm(true);
-      showMessage('Publishing isn’t set up yet. You can still try the photo picker and preview an album.');
+      showMessage('Publishing isn’t set up yet. You can still preview photos and videos in an album.');
       return;
     }
     if (response.status === 403) await logout().catch(() => {});
@@ -173,13 +177,16 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
     showMessage();
     if (files.files.length > 20) {
       files.value = '';
-      showMessage('Choose up to 20 photos at a time.', true);
+      showMessage('Choose up to 20 files at a time.', true);
     }
     queue = Array.from(files.files, (file) => {
+      const type = fileTypes.get(file.name.split('.').pop().toLowerCase());
+      const maxMB = type?.startsWith('video/') ? 25 : 10;
       let status = '';
-      if (file.size > 10 * 1024 * 1024) status = 'Over the 10 MB limit';
-      else if (!file.size || !/\.(jpe?g|png|webp|gif)$/i.test(file.name)) status = 'Use a JPG, PNG, WebP or GIF file';
-      return { file, state: status ? 'invalid' : 'ready', status: status || (previewOnly ? 'Ready to preview' : 'Ready to publish') };
+      if (!type) status = 'Use JPG, PNG, WebP, GIF, MP4 or WebM';
+      else if (!file.size) status = 'This file is empty';
+      else if (file.size > maxMB * 1024 * 1024) status = `Over the ${maxMB} MB limit`;
+      return { file, type, state: status ? 'invalid' : 'ready', status: status || (previewOnly ? 'Ready to preview' : 'Ready to publish') };
     });
     renderQueue();
   });
@@ -201,15 +208,15 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
         entry.state = 'uploading';
         renderQueue();
         try {
-          const photoPreview = await thumbnail(entry.file);
-          if (previewOnly) selected.push({ file: entry.file, thumbnail: photoPreview });
-          else await uploadPhoto(entry.file, name, photoPreview);
+          const poster = await thumbnail(entry.file, entry.type);
+          if (previewOnly) selected.push({ file: entry.file, type: entry.type, thumbnail: poster });
+          else await uploadMedia(entry.file, name, poster);
           entry.state = 'done';
           entry.status = previewOnly ? 'In preview' : 'Published';
           saved++;
         } catch (error) {
           entry.state = 'error';
-          entry.status = error.message || 'This photo could not be processed. Try again.';
+          entry.status = error.message || 'This file could not be processed. Try again.';
           if (error.status === 401 || error.status === 403) break;
         }
         renderQueue();
@@ -226,7 +233,7 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
       } else {
         const refreshed = !saved || await refreshGallery(name);
         if (saved) updateAlbums();
-        const message = `${saved} ${saved === 1 ? 'photo' : 'photos'} published. ${failed ? `${failed} not published. See details below. ` : ''}${skipped ? `${skipped} skipped. ` : ''}${refreshed ? '' : 'Refresh the page to see the gallery.'}`;
+        const message = `${saved} ${saved === 1 ? 'file' : 'files'} published. ${failed ? `${failed} not published. See details below. ` : ''}${skipped ? `${skipped} skipped. ` : ''}${refreshed ? '' : 'Refresh the page to see the gallery.'}`;
         showMessage(message.trim(), failed > 0);
       }
       if (!failed) files.value = '';
@@ -257,32 +264,72 @@ function createUploadController({ albums, refreshGallery, previewGallery }) {
   };
 }
 
-async function thumbnail(file) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    img.src = url;
-    try { await img.decode(); }
-    catch { throw new Error('Could not read this image. Try saving it as JPG.'); }
-    const scale = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-    const drawing = canvas.getContext('2d');
-    if (!drawing) throw new Error('Could not prepare the photo preview.');
-    drawing.fillStyle = '#151515';
-    drawing.fillRect(0, 0, canvas.width, canvas.height);
-    drawing.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
-    if (!blob) throw new Error('Could not prepare the photo preview.');
-    return { blob, width: canvas.width, height: canvas.height };
-  } finally { URL.revokeObjectURL(url); }
+function loadVideoFrame(video, url) {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => finish(false), 10000);
+    const finish = (ready) => {
+      clearTimeout(timeout);
+      video.onloadeddata = video.onseeked = video.onloadedmetadata = video.onerror = null;
+      if (ready) resolve();
+      else reject(new Error('Could not read this video. Try exporting it as an MP4 with H.264 video.'));
+    };
+    const frameReady = () => { if (video.readyState >= 2 && video.videoWidth) finish(true); };
+    video.onloadeddata = video.onseeked = frameReady;
+    video.onloadedmetadata = () => {
+      if (!video.videoWidth) finish(false);
+      else if (video.readyState >= 2) frameReady();
+      else if (Number.isFinite(video.duration) && video.duration > 0) video.currentTime = Math.min(0.1, video.duration / 2);
+    };
+    video.onerror = () => finish(false);
+    video.preload = 'auto';
+    video.muted = true;
+    video.playsInline = true;
+    video.src = url;
+  });
 }
 
-async function uploadPhoto(file, album, preview) {
+async function thumbnail(file, type) {
+  const url = URL.createObjectURL(file);
+  let video;
+  try {
+    let source, width, height;
+    if (type.startsWith('video/')) {
+      video = document.createElement('video');
+      await loadVideoFrame(video, url);
+      source = video;
+      width = video.videoWidth;
+      height = video.videoHeight;
+    } else {
+      const image = new Image();
+      image.src = url;
+      try { await image.decode(); }
+      catch { throw new Error('Could not read this image. Try saving it as JPG.'); }
+      source = image;
+      width = image.naturalWidth;
+      height = image.naturalHeight;
+    }
+    const scale = Math.min(1, 640 / Math.max(width, height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const drawing = canvas.getContext('2d');
+    if (!drawing) throw new Error('Could not prepare the preview.');
+    drawing.fillStyle = '#151515';
+    drawing.fillRect(0, 0, canvas.width, canvas.height);
+    drawing.drawImage(source, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+    if (!blob) throw new Error('Could not prepare the preview.');
+    return { blob, width: canvas.width, height: canvas.height };
+  } finally {
+    if (video) { video.removeAttribute('src'); video.load(); }
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function uploadMedia(file, album, preview) {
   const data = new FormData();
   data.set('album', album);
-  data.set('photo', file);
+  data.set('media', file);
   data.set('thumb', preview.blob, 'preview.jpg');
   data.set('w', preview.width);
   data.set('h', preview.height);

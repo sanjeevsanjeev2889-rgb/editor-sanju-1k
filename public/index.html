@@ -253,6 +253,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{columns:3 260px;column-gap:14px}
 .ph{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--panel-2)}
 .ph-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph-open[data-video]{cursor:pointer}
+.ph-video-tag{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:var(--scrim);border:1px solid var(--line-hi);border-radius:999px;color:var(--text);font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .ph img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .ph:hover img{transform:scale(1.04)}
 .ph-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:32px 10px 10px 14px;background:linear-gradient(transparent,var(--scrim));font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -262,7 +264,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (hover:none){.ph-cap{opacity:1;transform:none}}
 .ph.broken .ph-open{display:grid;place-items:center;min-height:180px;cursor:default}
 .ph.broken img{display:none}
-.ph.broken .ph-open::after{content:"Photo unavailable";color:var(--muted);font-size:13px}
+.ph.broken .ph-open::after{content:"Preview unavailable";color:var(--muted);font-size:13px}
 .empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:34px;border:1px dashed var(--line-hi);border-radius:var(--r)}
 .empty h3{font-family:var(--display);font-size:34px;font-weight:800;text-transform:uppercase;margin:0 0 8px;line-height:1}
 .empty p{margin:0 0 8px;color:var(--muted);max-width:56ch}
@@ -280,7 +282,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lb-count{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none}
 .lb-album{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-stage{position:relative;flex:1 1 0;min-height:0;touch-action:pan-y}
-.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none;animation:fade .3s ease}
+.lb-stage img,.lb-stage video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-stage img{user-select:none;-webkit-user-drag:none;animation:fade .3s ease}
+.lb-stage video{width:100%;height:100%}
+.lb-stage:has(video:not([hidden])){touch-action:auto}
+.lb-media-error{position:absolute;top:50%;left:50%;width:max-content;max-width:90%;transform:translate(-50%,-50%);margin:0;padding:10px 14px;background:var(--ink);color:var(--text);border:1px solid var(--line-hi);border-radius:var(--r);text-align:center;pointer-events:none}
 .lb-bottom{justify-content:center}
 .lb-hint{flex:1;margin:0;text-align:center;font-size:13px;color:var(--muted)}
 
@@ -526,7 +532,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li class="step reveal"><span class="step-tc">Booking</span><span class="step-dot" aria-hidden="true"></span><h3>Confirm</h3><p>A 50% advance locks your date. You get a written plan with timings and deliverables.</p></li>
       <li class="step reveal"><span class="step-tc">Event day</span><span class="step-dot" aria-hidden="true"></span><h3>Shoot</h3><p>On-set coverage with a planned shot list, controlled exposure and clean audio.</p></li>
       <li class="step reveal"><span class="step-tc">+3 to 20 days</span><span class="step-dot" aria-hidden="true"></span><h3>Edit</h3><p>Colour, sound and pacing. You review a preview and ask for changes.</p></li>
-      <li class="step reveal"><span class="step-tc">Delivery</span><span class="step-dot" aria-hidden="true"></span><h3>Download</h3><p>Your photos go up in your own album in the gallery here, ready to download one by one or as a ZIP.</p></li>
+      <li class="step reveal"><span class="step-tc">Delivery</span><span class="step-dot" aria-hidden="true"></span><h3>Download</h3><p>Your photos and videos go up in your own album, ready to download one by one or as a ZIP.</p></li>
     </ol>
   </div>
 </section>
@@ -537,12 +543,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="sec-head">
         <p class="kicker">Gallery · Client downloads</p>
         <h2 class="h2">Albums</h2>
-        <p class="lede">Find your album, open any photo full size and download it. “Download album” saves every photo in the album as one ZIP file.</p>
+        <p class="lede">Find your album to see full-size photos, play videos, or download the entire album as a ZIP.</p>
       </div>
-      <button class="btn btn-sm btn-outline" id="upload-open" type="button" aria-haspopup="dialog">Upload photos</button>
+      <button class="btn btn-sm btn-outline" id="upload-open" type="button" aria-haspopup="dialog">Upload photos or videos</button>
     </div>
     <p class="gallery-status" id="gallery-status" role="status">Loading albums…</p>
-    <p class="gallery-status gallery-preview" id="gallery-preview" role="status" hidden>Preview only · These photos are visible only in this tab and disappear when you refresh.</p>
+    <p class="gallery-status gallery-preview" id="gallery-preview" role="status" hidden>Preview only · These files are visible only in this tab and disappear when you refresh.</p>
     <div class="chips" id="album-chips" role="group" aria-label="Albums" hidden></div>
     <div class="album-bar" id="album-bar" hidden>
       <p id="album-meta"></p>
@@ -553,7 +559,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="contact-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div>
         <h3>No albums yet</h3>
-        <p>Sanju uploads each client's edited photos here after delivery. Check back on your delivery date, or ask for your album on Instagram.</p>
+        <p>Sanju adds edited photos and videos here after delivery. Check back on your delivery date, or ask for your album on Instagram.</p>
       </div>
     </div>
   </div>
@@ -637,13 +643,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <dialog class="upload-dialog" id="upload-dialog" aria-labelledby="upload-title">
   <div class="upload-head">
-    <div><p class="kicker">Owner access · Gallery</p><h2 id="upload-title">Upload photos</h2></div>
+    <div><p class="kicker">Owner access · Gallery</p><h2 id="upload-title">Upload photos or videos</h2></div>
     <button class="icon-btn" id="upload-close" type="button" aria-label="Close upload panel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <div class="upload-body">
     <p class="upload-notice" id="upload-notice" role="status" aria-live="polite"></p>
     <form class="upload-form" id="owner-login" hidden>
-      <p>Sign in with your gallery owner email to publish photos.</p>
+      <p>Sign in with your gallery owner email to publish photos and videos.</p>
       <label class="field"><span>Email</span><input id="owner-email" type="email" autocomplete="username" required></label>
       <label class="field"><span>Password</span><input id="owner-password" type="password" autocomplete="current-password" required></label>
       <div class="upload-actions">
@@ -656,32 +662,36 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <label class="field"><span>New password</span><input id="owner-new-password" type="password" autocomplete="new-password" minlength="8" required></label>
       <div class="upload-actions"><button class="btn btn-primary" type="submit">Set password</button></div>
     </form>
-    <form class="upload-form" id="photo-upload" hidden>
+    <form class="upload-form" id="media-upload" hidden>
       <label class="field"><span>Album name</span><input id="upload-album" list="upload-albums" maxlength="80" placeholder="e.g. Rahul &amp; Priya Wedding" autocomplete="off" required></label>
       <datalist id="upload-albums"></datalist>
-      <label class="field"><span>Choose photos</span><input class="upload-picker" id="upload-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple></label>
-      <p>JPG, PNG, WebP or GIF · up to 10 MB each.</p>
-      <p id="upload-scope">Published photos are visible to anyone who visits the gallery.</p>
-      <ul class="upload-list" id="upload-files-list" aria-label="Selected photos"></ul>
+      <label class="field"><span>Choose photos or videos</span><input class="upload-picker" id="upload-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm" multiple></label>
+      <p>Photos: JPG, PNG, WebP or GIF, up to 10 MB each.<br>Videos: MP4 or WebM, up to 25 MB each. MP4 with H.264 works on the most devices.</p>
+      <p id="upload-scope">Published photos and videos are visible to anyone who visits the gallery.</p>
+      <ul class="upload-list" id="upload-files-list" aria-label="Selected files"></ul>
       <div class="upload-actions">
-        <button class="btn btn-primary" id="upload-publish" type="submit" disabled>Publish photos</button>
+        <button class="btn btn-primary" id="upload-publish" type="submit" disabled>Publish selected files</button>
         <button class="linklike" id="owner-logout" type="button">Sign out</button>
       </div>
     </form>
   </div>
 </dialog>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
   <div class="lb-top">
     <div class="lb-info"><span class="lb-count" id="lb-count"></span><span class="lb-album" id="lb-album"></span></div>
     <button class="icon-btn" id="lb-close" type="button" aria-label="Close viewer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
-  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="" hidden>
+    <video id="lb-video" controls playsinline preload="metadata" hidden></video>
+    <p class="lb-media-error" id="lb-media-error" role="status" hidden>This video couldn’t play here. Try downloading it instead.</p>
+  </div>
   <div class="lb-bottom">
-    <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous gallery item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="lb-hint" id="lb-hint">Swipe or use the arrow keys</p>
     <button class="btn btn-sm btn-primary" id="lb-dl" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</button>
-    <button class="icon-btn" id="lb-next" type="button" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn" id="lb-next" type="button" aria-label="Next gallery item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
@@ -698,7 +708,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   /* ---------- helpers ---------- */
   const STORE = 'sanju1k:';
-  const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+  const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' };
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   const inr = (n) => inrFmt.format(Math.max(0, Number(n) || 0));
@@ -878,25 +888,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   byId('q-clear').addEventListener('click', () => { quote = {}; renderQuote(); toast('Estimate cleared.'); });
 
   /* ---------- gallery ---------- */
-  let album = null; /* null = all photos */
+  let album = null; /* null = all gallery items */
   let previews = [];
-  const mediaUrl = (photo, variant = 'photo') => '/api/gallery/media/' + photo.id + '/' + variant;
-  const displayUrl = (photo, variant = 'photo') => photo.preview ? photo.preview[variant] : mediaUrl(photo, variant);
-  const galleryPhotos = () => previews.concat(DATA.photos);
+  const isVideo = (item) => item.type === 'video/mp4' || item.type === 'video/webm';
+  const displayUrl = (item, variant = 'photo') => item.preview ? item.preview[variant] : '/api/gallery/media/' + item.id + '/' + variant;
+  const galleryItems = () => previews.concat(DATA.photos);
   function albumCounts() { const m = new Map(); DATA.photos.forEach((p) => m.set(p.album, (m.get(p.album) || 0) + 1)); return m; }
   function visibleAlbums() {
     const counts = albumCounts();
     if (previews.length) counts.set(previews[0].album, previews.length);
     return counts;
   }
-  function shown() { return album === null ? galleryPhotos() : galleryPhotos().filter((photo) => photo.album === album); }
+  function shown() { return album === null ? galleryItems() : galleryItems().filter((item) => item.album === album); }
   function previewGallery(name, selected) {
     previews.forEach(({ preview }) => Object.values(preview).forEach((url) => URL.revokeObjectURL(url)));
     album = name + ' · Preview';
     while (albumCounts().has(album)) album += ' · Preview';
-    previews = selected.map(({ file, thumbnail }) => ({
-      album, name: file.name, type: file.type, w: thumbnail.width, h: thumbnail.height,
-      preview: { photo: URL.createObjectURL(file), thumb: URL.createObjectURL(thumbnail.blob) },
+    previews = selected.map(({ file, type, thumbnail }) => ({
+      album, name: file.name, type, w: thumbnail.width, h: thumbnail.height,
+      preview: { photo: URL.createObjectURL(file.type === type ? file : file.slice(0, file.size, type)), thumb: URL.createObjectURL(thumbnail.blob) },
     }));
     byId('gallery-preview').hidden = false;
     renderGallery();
@@ -926,22 +936,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     const total = DATA.photos.length + previews.length;
     if (!total) { chips.hidden = true; bar.hidden = true; grid.innerHTML = ''; empty.hidden = false; return; }
     empty.hidden = true; chips.hidden = false; bar.hidden = false;
-    let html = '<button class="chip-btn" type="button" data-all="1" aria-pressed="' + (album === null) + '">All photos<span class="n">' + total + '</span></button>';
+    let html = '<button class="chip-btn" type="button" data-all="1" aria-pressed="' + (album === null) + '">All media<span class="n">' + total + '</span></button>';
     let i = 0;
     counts.forEach((n, name) => {
       html += '<button class="chip-btn" type="button" data-album-i="' + (i++) + '" aria-pressed="' + (album === name) + '">' + esc(name) + '<span class="n">' + n + '</span></button>';
     });
     chips.innerHTML = html;
     const list = shown();
-    byId('album-meta').innerHTML = '<b>' + esc(album === null ? 'All photos' : album) + '</b>' + list.length + (list.length === 1 ? ' photo' : ' photos');
+    const videos = list.filter(isVideo).length;
+    const photos = list.length - videos;
+    const details = [photos ? photos + (photos === 1 ? ' photo' : ' photos') : '', videos ? videos + (videos === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' · ');
+    byId('album-meta').innerHTML = '<b>' + esc(album === null ? 'All media' : album) + '</b>' + details;
     byId('zip-btn').textContent = album === null ? 'Download all (ZIP)' : 'Download album (ZIP)';
     grid.innerHTML = list.map((p, n) => {
       const w = Math.max(1, Math.round(Number(p.w)) || 3), h = Math.max(1, Math.round(Number(p.h)) || 2);
+      const video = isVideo(p);
+      const kind = video ? 'video' : 'photo';
+      const badge = video ? '<span class="ph-video-tag" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>Video</span>' : '';
       return '<figure class="ph">' +
-        '<button class="ph-open" type="button" data-open="' + n + '" aria-label="Open photo ' + (n + 1) + ' from ' + esc(p.album) + '">' +
-        '<img src="' + displayUrl(p, 'thumb') + '" alt="" loading="lazy" decoding="async" width="' + w + '" height="' + h + '"></button>' +
+        '<button class="ph-open" type="button" data-open="' + n + '"' + (video ? ' data-video' : '') + ' aria-label="Open ' + kind + ' ' + (n + 1) + ' from ' + esc(p.album) + '">' +
+        '<img src="' + displayUrl(p, 'thumb') + '" alt="" loading="lazy" decoding="async" width="' + w + '" height="' + h + '">' + badge + '</button>' +
         '<figcaption class="ph-cap"><span>' + esc(p.album) + '</span>' +
-        '<button class="icon-btn ph-dl" type="button" data-dl="' + n + '" aria-label="Download photo ' + (n + 1) + '">' + ICON_DL + '</button></figcaption>' +
+        '<button class="icon-btn ph-dl" type="button" data-dl="' + n + '" aria-label="Download ' + kind + ' ' + (n + 1) + '">' + ICON_DL + '</button></figcaption>' +
         '</figure>';
     }).join('');
     $$('img', grid).forEach((img) => img.addEventListener('error', () => { const f = img.closest('.ph'); if (f) f.classList.add('broken'); }, { once: true }));
@@ -955,7 +971,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   });
   byId('photo-grid').addEventListener('click', (e) => {
     const dl = e.target.closest('[data-dl]');
-    if (dl) { const i = +dl.getAttribute('data-dl'); const p = shown()[i]; if (p) downloadPhoto(p, i); return; }
+    if (dl) { const i = +dl.getAttribute('data-dl'); const p = shown()[i]; if (p) downloadMedia(p, i); return; }
     const op = e.target.closest('[data-open]');
     if (op) openLB(shown(), +op.getAttribute('data-open'), op);
   });
@@ -966,7 +982,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
   function fileNameFor(p, i) {
     const ext = ALLOWED[p.type] || 'jpg';
-    const base = slug(String(p.name || '').replace(/\.[^.]+$/, '')) || 'photo-' + (i + 1);
+    const base = slug(String(p.name || '').replace(/\.[^.]+$/, '')) || (isVideo(p) ? 'video-' : 'photo-') + (i + 1);
     return (slug(p.album) || 'sanju-1k') + '-' + base + '.' + ext;
   }
   function saveDownload(url, filename) {
@@ -977,7 +993,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     link.click();
     link.remove();
   }
-  function downloadPhoto(photo, index) { saveDownload(displayUrl(photo), fileNameFor(photo, index)); }
+  function downloadMedia(item, index) { saveDownload(displayUrl(item), fileNameFor(item, index)); }
   byId('zip-btn').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     const list = shown().slice();
@@ -986,6 +1002,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     const label = btn.textContent;
     btn.disabled = true;
     let missed = 0;
+    let packedBytes = 0;
     try {
       btn.textContent = 'Preparing…';
       const { JSZip } = await galleryTools();
@@ -996,9 +1013,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         let blob;
         try {
           const response = await fetch(displayUrl(list[i]));
-          if (!response.ok) throw new Error('Photo unavailable');
+          if (!response.ok) throw new Error('File unavailable');
           blob = await response.blob();
         } catch { missed++; continue; }
+        packedBytes += blob.size;
+        if (packedBytes > 150 * 1024 * 1024) {
+          toast('This album is too large for one ZIP. Download the files individually.', 'err');
+          return;
+        }
         const name = fileNameFor(list[i], i);
         const dot = name.lastIndexOf('.');
         let final = name, k = 2;
@@ -1006,19 +1028,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         used.add(final);
         zip.file(final, blob);
       }
-      if (missed === list.length) throw new Error('Photos unavailable');
+      if (missed === list.length) throw new Error('Files unavailable');
       btn.textContent = 'Saving…';
       const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
       const url = URL.createObjectURL(blob);
-      saveDownload(url, (slug(albumName) || 'editor-sanju-1k-photos') + '.zip');
+      saveDownload(url, (slug(albumName) || 'editor-sanju-1k-gallery') + '.zip');
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      if (missed) toast(missed + ' photo(s) could not be included in the ZIP.', 'err');
-    } catch { toast('The ZIP could not be prepared. Try downloading photos one by one.', 'err'); }
+      if (missed) toast(missed + ' file(s) could not be included in the ZIP.', 'err');
+    } catch { toast('The ZIP could not be prepared. Try downloading files one by one.', 'err'); }
     finally { btn.disabled = false; btn.textContent = label; }
   });
 
   /* ---------- lightbox ---------- */
-  const lb = byId('lightbox'), lbImg = byId('lb-img');
+  const lb = byId('lightbox'), lbImg = byId('lb-img'), lbVideo = byId('lb-video'), lbError = byId('lb-media-error');
   let lbList = [], lbIndex = 0, lbReturn = null;
   function openLB(list, i, from) {
     if (!list.length) return;
@@ -1031,17 +1053,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function closeLB() {
     lb.hidden = true;
     lbImg.removeAttribute('src');
-    if (byId('studio').hidden) document.body.classList.remove('no-scroll');
+    resetVideo();
+    document.body.classList.remove('no-scroll');
     if (lbReturn) lbReturn.focus();
+  }
+  function resetVideo() {
+    lbVideo.hidden = true;
+    lbError.hidden = true;
+    if (lbVideo.hasAttribute('src')) {
+      lbVideo.pause();
+      lbVideo.removeAttribute('src');
+      lbVideo.removeAttribute('poster');
+      lbVideo.load();
+    }
   }
   function showLB() {
     const p = lbList[lbIndex];
     if (!p) return;
-    lbImg.src = displayUrl(p, 'thumb');
-    lbImg.alt = p.album + ', photo ' + (lbIndex + 1);
-    const full = new Image();
-    full.onload = () => { if (lbList[lbIndex] === p) lbImg.src = full.src; };
-    full.src = displayUrl(p);
+    resetVideo();
+    if (isVideo(p)) {
+      lbImg.hidden = true;
+      lbImg.removeAttribute('src');
+      lbVideo.poster = displayUrl(p, 'thumb');
+      lbVideo.setAttribute('aria-label', p.name || p.album + ' video');
+      lbVideo.src = displayUrl(p);
+      lbVideo.hidden = false;
+    } else {
+      lbImg.hidden = false;
+      lbImg.src = displayUrl(p, 'thumb');
+      lbImg.alt = p.album + ', photo ' + (lbIndex + 1);
+      const full = new Image();
+      full.onload = () => { if (!lb.hidden && lbList[lbIndex] === p) lbImg.src = full.src; };
+      full.src = displayUrl(p);
+    }
     byId('lb-count').textContent = pad(lbIndex + 1) + ' / ' + pad(lbList.length);
     byId('lb-album').textContent = p.album;
     byId('lb-prev').disabled = lbList.length < 2;
@@ -1051,10 +1095,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   byId('lb-close').addEventListener('click', closeLB);
   byId('lb-prev').addEventListener('click', () => stepLB(-1));
   byId('lb-next').addEventListener('click', () => stepLB(1));
-  byId('lb-dl').addEventListener('click', () => { const p = lbList[lbIndex]; if (p) downloadPhoto(p, lbIndex); });
+  byId('lb-dl').addEventListener('click', () => { const p = lbList[lbIndex]; if (p) downloadMedia(p, lbIndex); });
+  lbVideo.addEventListener('error', () => { if (!lbVideo.hidden) lbError.hidden = false; });
+  lbVideo.addEventListener('loadeddata', () => { lbError.hidden = true; });
   byId('lb-stage').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeLB(); });
   let sx = null;
-  byId('lb-stage').addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  byId('lb-stage').addEventListener('pointerdown', (e) => { sx = e.target === lbVideo ? null : e.clientX; });
   byId('lb-stage').addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1); });
 
   /* ---------- header, nav, motion ---------- */
@@ -1120,6 +1166,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   document.addEventListener('keydown', (e) => {
     if (!lb.hidden) {
       if (e.key === 'Escape') closeLB();
+      else if (e.target === lbVideo) return;
       else if (e.key === 'ArrowLeft') stepLB(-1);
       else if (e.key === 'ArrowRight') stepLB(1);
       return;
