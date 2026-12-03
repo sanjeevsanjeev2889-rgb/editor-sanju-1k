@@ -1,0 +1,6 @@
+[build]
+  command = "esbuild src/gallery-tools.js --bundle --format=esm --outfile=public/gallery-tools.js"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"

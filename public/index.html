@@ -253,6 +253,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{columns:3 260px;column-gap:14px}
 .ph{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--panel-2)}
 .ph-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph-open[data-video]{cursor:pointer}
+.ph-video-tag{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:var(--scrim);border:1px solid var(--line-hi);border-radius:999px;color:var(--text);font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .ph img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .ph:hover img{transform:scale(1.04)}
 .ph-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:32px 10px 10px 14px;background:linear-gradient(transparent,var(--scrim));font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -262,7 +264,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (hover:none){.ph-cap{opacity:1;transform:none}}
 .ph.broken .ph-open{display:grid;place-items:center;min-height:180px;cursor:default}
 .ph.broken img{display:none}
-.ph.broken .ph-open::after{content:"Photo unavailable";color:var(--muted);font-size:13px}
+.ph.broken .ph-open::after{content:"Preview unavailable";color:var(--muted);font-size:13px}
 .empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:34px;border:1px dashed var(--line-hi);border-radius:var(--r)}
 .empty h3{font-family:var(--display);font-size:34px;font-weight:800;text-transform:uppercase;margin:0 0 8px;line-height:1}
 .empty p{margin:0 0 8px;color:var(--muted);max-width:56ch}
@@ -280,7 +282,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lb-count{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none}
 .lb-album{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-stage{position:relative;flex:1 1 0;min-height:0;touch-action:pan-y}
-.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none;animation:fade .3s ease}
+.lb-stage img,.lb-stage video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-stage img{user-select:none;-webkit-user-drag:none;animation:fade .3s ease}
+.lb-stage video{width:100%;height:100%}
+.lb-stage:has(video:not([hidden])){touch-action:auto}
+.lb-media-error{position:absolute;top:50%;left:50%;width:max-content;max-width:90%;transform:translate(-50%,-50%);margin:0;padding:10px 14px;background:var(--ink);color:var(--text);border:1px solid var(--line-hi);border-radius:var(--r);text-align:center;pointer-events:none}
 .lb-bottom{justify-content:center}
 .lb-hint{flex:1;margin:0;text-align:center;font-size:13px;color:var(--muted)}
 
@@ -346,59 +352,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .footer-links a{text-decoration:none;transition:color .2s}
 .footer-links a:hover{color:var(--tungsten)}
 
-/* ---------- Studio (editors only) ---------- */
-.studio-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;border:1px solid var(--tungsten);background:var(--bar);color:var(--text);font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
-.studio-fab:hover{transform:translateY(-2px)}
-.studio-fab .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1.6s ease-in-out infinite}
-.studio-fab .badge{font-family:var(--mono);font-size:12px;background:var(--tungsten);color:var(--on-tungsten);border-radius:999px;padding:1px 8px}
-.studio{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end}
-.studio-scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .25s ease}
-.studio-panel{position:relative;display:flex;flex-direction:column;width:min(580px,100%);height:100%;background:var(--ink);border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:slideIn .4s cubic-bezier(.2,.7,.2,1)}
-.studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 14px}
-.studio-head h2{margin:0;font-family:var(--display);font-size:36px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.03em}
-.studio-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
-.tabs{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:color .2s,border-color .2s}
-.tab:hover{color:var(--text)}
-.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--tungsten)}
-.tp{flex:1;overflow-y:auto;padding:20px 22px 32px;display:grid;align-content:start;gap:16px}
-.studio-status{margin:0;padding:10px 22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
-.drop{position:relative;display:grid;place-items:center;gap:6px;padding:34px 18px;text-align:center;border:1.5px dashed var(--line-hi);border-radius:var(--r);background:var(--panel);cursor:pointer;transition:border-color .2s,background .2s}
-.drop:hover,.drop.over,.drop:focus-within{border-color:var(--tungsten);background:var(--tungsten-soft)}
-.drop strong{font-size:16px}
-.drop span{color:var(--muted);font-size:13px}
-.drop svg{color:var(--tungsten)}
-.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.q-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);animation:fade .3s ease}
-.q-item img{width:52px;height:52px;object-fit:cover;border-radius:6px;background:var(--panel-2)}
-.q-item .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.q-item .st{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.q-item .st.err{color:var(--rec)}
-.q-item .st.ok{color:var(--green)}
-.q-item .st.busy::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border:2px solid var(--tungsten);border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
-.q-act{display:flex;gap:6px}
-.mini{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;border:1px solid var(--line-hi);background:transparent;cursor:pointer;font-weight:600}
-.mini:hover{border-color:var(--tungsten);color:var(--tungsten)}
-.studio-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:13px}
-.m-album{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
-.m-head{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.m-head .field{flex:1 1 220px}
-.m-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
-.m-th{position:relative;padding:0;border:0;border-radius:6px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--panel-2)}
-.m-th img{width:100%;height:100%;object-fit:cover}
-.m-th[aria-pressed="true"]{outline:2px solid var(--rec);outline-offset:-2px}
-.m-th[aria-pressed="true"]::after{content:"Remove";position:absolute;inset:0;display:grid;place-items:center;background:var(--rec-soft);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.06em}
-.pf-svc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
-.pf-svc summary{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;cursor:pointer;font-weight:700;list-style:none}
-.pf-svc summary::-webkit-details-marker{display:none}
-.pf-svc summary::after{content:"+";font-family:var(--mono);color:var(--tungsten)}
-.pf-svc[open] summary::after{content:"\2212"}
-.pf-svc summary .mono{margin-left:auto;color:var(--tungsten);font-size:14px}
-.pf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:4px 16px 16px}
-.pf-grid .full{grid-column:1/-1}
-.sub-h{margin:8px 0 0;font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.muted{color:var(--muted);margin:0;font-size:14px}
+.gallery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gallery-heading .sec-head{flex:1 1 440px;margin-bottom:0}
+.gallery-heading{margin-bottom:30px}
+.gallery-heading .btn{flex:none}
+.gallery-status{margin:0 0 14px;color:var(--muted);font-size:14px}
+.gallery-preview{color:var(--tungsten);border-left:2px solid currentColor;padding-left:12px}
+.upload-dialog{width:min(530px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:1px solid var(--line-hi);border-radius:var(--r);background:var(--ink);color:var(--text);box-shadow:var(--shadow)}
+.upload-dialog::backdrop{background:var(--scrim)}
+.upload-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px;border-bottom:1px solid var(--line)}
+.upload-head h2{margin:4px 0 0;font-family:var(--display);font-size:36px;font-weight:800;line-height:1;text-transform:uppercase}
+.upload-head .kicker{margin:0}
+.upload-body{display:grid;gap:18px;padding:22px}
+.upload-form{display:grid;gap:14px;margin:0}
+.upload-form p,.upload-notice{margin:0;color:var(--muted);font-size:14px}
+.upload-notice[data-error="true"]{color:var(--rec)}
+.upload-notice:empty{display:none}
+.upload-actions{display:flex;align-items:center;gap:10px 15px;flex-wrap:wrap}
+.upload-picker{width:100%;min-width:0;padding:10px!important}
+.upload-picker::file-selector-button{color:var(--text);background:var(--panel-2);border:1px solid var(--line-hi);border-radius:6px;padding:7px 10px;margin-right:9px;cursor:pointer}
+.upload-list{display:grid;gap:6px;max-height:210px;overflow:auto;margin:0;padding:0;list-style:none}
+.upload-list:empty{display:none}
+.upload-list li{display:grid;gap:3px;padding:8px 11px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;font-size:14px}
+.upload-list small{color:var(--muted);font-family:var(--mono)}
+.upload-list [data-state="error"] small,.upload-list [data-state="invalid"] small{color:var(--rec)}
+.upload-list [data-state="done"] small{color:var(--green)}
 
 /* ---------- Toasts ---------- */
 .toasts{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100;display:grid;gap:8px;width:min(460px,calc(100% - 32px));pointer-events:none}
@@ -554,18 +532,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <li class="step reveal"><span class="step-tc">Booking</span><span class="step-dot" aria-hidden="true"></span><h3>Confirm</h3><p>A 50% advance locks your date. You get a written plan with timings and deliverables.</p></li>
       <li class="step reveal"><span class="step-tc">Event day</span><span class="step-dot" aria-hidden="true"></span><h3>Shoot</h3><p>On-set coverage with a planned shot list, controlled exposure and clean audio.</p></li>
       <li class="step reveal"><span class="step-tc">+3 to 20 days</span><span class="step-dot" aria-hidden="true"></span><h3>Edit</h3><p>Colour, sound and pacing. You review a preview and ask for changes.</p></li>
-      <li class="step reveal"><span class="step-tc">Delivery</span><span class="step-dot" aria-hidden="true"></span><h3>Download</h3><p>Your photos go up in your own album in the gallery here, ready to download one by one or as a ZIP.</p></li>
+      <li class="step reveal"><span class="step-tc">Delivery</span><span class="step-dot" aria-hidden="true"></span><h3>Download</h3><p>Your photos and videos go up in your own album, ready to download one by one or as a ZIP.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="section section-alt" id="gallery">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">Gallery · Client downloads</p>
-      <h2 class="h2">Albums</h2>
-      <p class="lede">Find your album, open any photo full size and download it. “Download album” saves every photo in the album as one ZIP file.</p>
+    <div class="gallery-heading reveal">
+      <div class="sec-head">
+        <p class="kicker">Gallery · Client downloads</p>
+        <h2 class="h2">Albums</h2>
+        <p class="lede">Find your album to see full-size photos, play videos, or download the entire album as a ZIP.</p>
+      </div>
+      <button class="btn btn-sm btn-outline" id="upload-open" type="button" aria-haspopup="dialog">Upload photos or videos</button>
     </div>
+    <p class="gallery-status" id="gallery-status" role="status">Loading albums…</p>
+    <p class="gallery-status gallery-preview" id="gallery-preview" role="status" hidden>Preview only · These files are visible only in this tab and disappear when you refresh.</p>
     <div class="chips" id="album-chips" role="group" aria-label="Albums" hidden></div>
     <div class="album-bar" id="album-bar" hidden>
       <p id="album-meta"></p>
@@ -576,8 +559,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="contact-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div>
         <h3>No albums yet</h3>
-        <p>Sanju uploads each client's edited photos here after delivery. Check back on your delivery date, or ask for your album on Instagram.</p>
-        <p id="empty-owner" hidden>You can edit this site. Open <button class="linklike" id="empty-studio" type="button">Studio</button> to upload your first album.</p>
+        <p>Sanju adds edited photos and videos here after delivery. Check back on your delivery date, or ask for your album on Instagram.</p>
       </div>
     </div>
   </div>
@@ -659,71 +641,57 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </footer>
 
-<button class="studio-fab" id="studio-fab" type="button" hidden><span class="dot" aria-hidden="true"></span>Studio<span class="badge" id="fab-badge" hidden></span></button>
-
-<div class="studio" id="studio" hidden>
-  <div class="studio-scrim" id="studio-scrim"></div>
-  <div class="studio-panel" role="dialog" aria-modal="true" aria-labelledby="studio-title">
-    <div class="studio-head">
-      <div>
-        <h2 id="studio-title">Studio</h2>
-        <p>Only people who can edit this site see this panel.</p>
-      </div>
-      <button class="icon-btn" id="studio-close" type="button" aria-label="Close Studio"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Studio sections">
-      <button class="tab" role="tab" type="button" id="tab-upload" data-tab="upload" aria-controls="tp-upload" aria-selected="true">Upload photos</button>
-      <button class="tab" role="tab" type="button" id="tab-manage" data-tab="manage" aria-controls="tp-manage" aria-selected="false">Manage albums</button>
-      <button class="tab" role="tab" type="button" id="tab-profile" data-tab="profile" aria-controls="tp-profile" aria-selected="false">Prices &amp; profile</button>
-    </div>
-    <div class="tp" id="tp-upload" role="tabpanel" aria-labelledby="tab-upload">
-      <label class="field"><span>Album name</span><input id="up-album" list="album-list" placeholder="e.g. Rahul &amp; Priya Wedding" autocomplete="off" maxlength="80"></label>
-      <datalist id="album-list"></datalist>
-      <label class="drop" id="drop">
-        <input class="vh" type="file" id="up-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <strong>Drop photos here or tap to choose</strong>
-        <span>JPG, PNG, WebP or GIF · up to 20 MB each</span>
-      </label>
-      <ul class="queue" id="queue"></ul>
-      <div class="studio-actions">
-        <button class="btn btn-primary" id="publish-up" type="button" disabled>Publish photos</button>
-        <span class="hint" id="up-hint">Photos appear on the website after you publish them.</span>
-      </div>
-    </div>
-    <div class="tp" id="tp-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
-      <p class="muted">Rename an album, or tap photos to mark them for removal. Nothing changes until you save.</p>
-      <div id="manage-list" class="queue"></div>
-      <div class="studio-actions">
-        <button class="btn btn-primary" id="manage-save" type="button" disabled>Save changes</button>
-        <span class="hint" id="manage-hint"></span>
-      </div>
-    </div>
-    <div class="tp" id="tp-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
-      <h3 class="sub-h">Rate card</h3>
-      <div id="pf-services" class="queue"></div>
-      <h3 class="sub-h">About you</h3>
-      <label class="field"><span>Bio (leave an empty line between paragraphs)</span><textarea id="pf-bio" rows="8"></textarea></label>
-      <label class="field"><span>Details (one per line, Label: Value)</span><textarea id="pf-details" rows="7"></textarea></label>
-      <div class="studio-actions">
-        <button class="btn btn-primary" id="profile-save" type="button">Save &amp; publish</button>
-      </div>
-    </div>
-    <p class="studio-status" id="studio-status" aria-live="polite">Ready.</p>
+<dialog class="upload-dialog" id="upload-dialog" aria-labelledby="upload-title">
+  <div class="upload-head">
+    <div><p class="kicker">Owner access · Gallery</p><h2 id="upload-title">Upload photos or videos</h2></div>
+    <button class="icon-btn" id="upload-close" type="button" aria-label="Close upload panel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
-</div>
+  <div class="upload-body">
+    <p class="upload-notice" id="upload-notice" role="status" aria-live="polite"></p>
+    <form class="upload-form" id="owner-login" hidden>
+      <p>Sign in with your gallery owner email to publish photos and videos.</p>
+      <label class="field"><span>Email</span><input id="owner-email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input id="owner-password" type="password" autocomplete="current-password" required></label>
+      <div class="upload-actions">
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <button class="linklike" id="owner-create" type="button">Create owner login</button>
+        <button class="linklike" id="owner-recover" type="button">Reset password</button>
+      </div>
+    </form>
+    <form class="upload-form" id="owner-reset" hidden>
+      <label class="field"><span>New password</span><input id="owner-new-password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <div class="upload-actions"><button class="btn btn-primary" type="submit">Set password</button></div>
+    </form>
+    <form class="upload-form" id="media-upload" hidden>
+      <label class="field"><span>Album name</span><input id="upload-album" list="upload-albums" maxlength="80" placeholder="e.g. Rahul &amp; Priya Wedding" autocomplete="off" required></label>
+      <datalist id="upload-albums"></datalist>
+      <label class="field"><span>Choose photos or videos</span><input class="upload-picker" id="upload-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm" multiple></label>
+      <p>Photos: JPG, PNG, WebP or GIF, up to 10 MB each.<br>Videos: MP4 or WebM, up to 25 MB each. MP4 with H.264 works on the most devices.</p>
+      <p id="upload-scope">Published photos and videos are visible to anyone who visits the gallery.</p>
+      <ul class="upload-list" id="upload-files-list" aria-label="Selected files"></ul>
+      <div class="upload-actions">
+        <button class="btn btn-primary" id="upload-publish" type="submit" disabled>Publish selected files</button>
+        <button class="linklike" id="owner-logout" type="button">Sign out</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
   <div class="lb-top">
     <div class="lb-info"><span class="lb-count" id="lb-count"></span><span class="lb-album" id="lb-album"></span></div>
     <button class="icon-btn" id="lb-close" type="button" aria-label="Close viewer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
-  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="" hidden>
+    <video id="lb-video" controls playsinline preload="metadata" hidden></video>
+    <p class="lb-media-error" id="lb-media-error" role="status" hidden>This video couldn’t play here. Try downloading it instead.</p>
+  </div>
   <div class="lb-bottom">
-    <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous gallery item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="lb-hint" id="lb-hint">Swipe or use the arrow keys</p>
     <button class="btn btn-sm btn-primary" id="lb-dl" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</button>
-    <button class="icon-btn" id="lb-next" type="button" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="icon-btn" id="lb-next" type="button" aria-label="Next gallery item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
@@ -734,65 +702,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 (() => {
   'use strict';
 
-  const MAIN = document.currentScript;
   const byId = (id) => document.getElementById(id);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* Canonical page source, kept so the page can publish a new version of itself. */
-  const SRC = {
-    css: byId('site-css') ? byId('site-css').textContent : '',
-    markup: byId('site-markup') ? byId('site-markup').textContent : '',
-    main: MAIN ? MAIN.textContent : ''
-  };
-  const SKELETON = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
-  const HEAD_TOP = '<title>Editor Sanju 1k</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="Editor Sanju 1k: wedding films, cinematic photography, reels, video and photo editing."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">\n';
-  const END_SCRIPT = '<' + '/script>';
-
-  function buildDoc(data) {
-    const json = JSON.stringify(data).replace(/</g, '\\u003c');
-    return SKELETON + HEAD_TOP +
-      '<style id="site-css">' + SRC.css + '</style>\n' +
-      '<div id="app"></div>\n' +
-      '<script type="text/html" id="site-markup">' + SRC.markup + END_SCRIPT + '\n' +
-      '<script type="application/json" id="site-data">' + json + END_SCRIPT + '\n' +
-      '<script id="site-main">' + SRC.main + END_SCRIPT + '\n' +
-      '</body></html>';
-  }
-
   /* ---------- helpers ---------- */
   const STORE = 'sanju1k:';
-  const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-  const MAX_BYTES = 20 * 1024 * 1024;
-  const okId = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(s);
+  const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' };
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   const inr = (n) => inrFmt.format(Math.max(0, Number(n) || 0));
   const pad = (n) => String(n).padStart(2, '0');
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const clone = (o) => JSON.parse(JSON.stringify(o));
-
-  function store(kind, key, val) {
+  function ls(key, val) {
     try {
-      const s = kind === 'session' ? window.sessionStorage : window.localStorage;
+      const s = window.localStorage;
       if (val === undefined) { const v = s.getItem(STORE + key); return v ? JSON.parse(v) : null; }
       if (val === null) s.removeItem(STORE + key); else s.setItem(STORE + key, JSON.stringify(val));
     } catch (e) { /* storage unavailable: ignore */ }
     return null;
   }
-  const ss = (k, v) => store('session', k, v);
-  const ls = (k, v) => store('local', k, v);
-
-  const capP = (name) => {
-    try {
-      if (window.claude && typeof window.claude.use === 'function') return Promise.resolve(window.claude.use(name)).catch(() => null);
-    } catch (e) { /* no runtime */ }
-    return Promise.resolve(null);
-  };
+  const galleryTools = () => import('/gallery-tools.js');
 
   /* ---------- data ---------- */
-  function validPhoto(p) { return !!(p && okId(p.id) && okId(p.thumb) && typeof p.album === 'string' && p.album.trim()); }
+  function validPhoto(p) { return !!(p && typeof p.id === 'string' && /^[a-f0-9-]{36}$/.test(p.id) && typeof p.album === 'string' && p.album.trim()); }
   let DATA = null;
   try { DATA = JSON.parse(byId('site-data').textContent); } catch (e) { DATA = null; }
   if (!DATA || typeof DATA !== 'object') DATA = {};
@@ -801,10 +734,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   if (typeof DATA.profile.bio !== 'string') DATA.profile.bio = '';
   if (!Array.isArray(DATA.profile.details)) DATA.profile.details = [];
   DATA.services = Array.isArray(DATA.services) ? DATA.services.filter((s) => s && typeof s.id === 'string') : [];
-  DATA.photos = Array.isArray(DATA.photos) ? DATA.photos.filter(validPhoto) : [];
+  DATA.photos = [];
 
   /* ---------- mount ---------- */
-  byId('app').innerHTML = SRC.markup;
+  byId('app').innerHTML = byId('site-markup').textContent;
 
   const ICON_DL = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -955,31 +888,76 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   byId('q-clear').addEventListener('click', () => { quote = {}; renderQuote(); toast('Estimate cleared.'); });
 
   /* ---------- gallery ---------- */
-  let album = null; /* null = all photos */
+  let album = null; /* null = all gallery items */
+  let previews = [];
+  const isVideo = (item) => item.type === 'video/mp4' || item.type === 'video/webm';
+  const displayUrl = (item, variant = 'photo') => item.preview ? item.preview[variant] : '/api/gallery/media/' + item.id + '/' + variant;
+  const galleryItems = () => previews.concat(DATA.photos);
   function albumCounts() { const m = new Map(); DATA.photos.forEach((p) => m.set(p.album, (m.get(p.album) || 0) + 1)); return m; }
-  function shown() { return album === null ? DATA.photos : DATA.photos.filter((p) => p.album === album); }
-  function renderGallery() {
+  function visibleAlbums() {
     const counts = albumCounts();
+    if (previews.length) counts.set(previews[0].album, previews.length);
+    return counts;
+  }
+  function shown() { return album === null ? galleryItems() : galleryItems().filter((item) => item.album === album); }
+  function previewGallery(name, selected) {
+    previews.forEach(({ preview }) => Object.values(preview).forEach((url) => URL.revokeObjectURL(url)));
+    album = name + ' · Preview';
+    while (albumCounts().has(album)) album += ' · Preview';
+    previews = selected.map(({ file, type, thumbnail }) => ({
+      album, name: file.name, type, w: thumbnail.width, h: thumbnail.height,
+      preview: { photo: URL.createObjectURL(file.type === type ? file : file.slice(0, file.size, type)), thumb: URL.createObjectURL(thumbnail.blob) },
+    }));
+    byId('gallery-preview').hidden = false;
+    renderGallery();
+  }
+  async function refreshGallery(preferredAlbum) {
+    const status = byId('gallery-status');
+    try {
+      const response = await fetch('/api/gallery');
+      if (!response.ok) throw new Error('Gallery unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data.photos)) throw new Error('Invalid gallery response');
+      DATA.photos = data.photos.filter(validPhoto).map(({ id, album, name, type, w, h }) => ({ id, album, name, type, w, h }));
+      if (preferredAlbum) album = preferredAlbum;
+      renderGallery();
+      status.hidden = true;
+      return true;
+    } catch {
+      status.textContent = 'Albums could not be loaded. Refresh the page to try again.';
+      status.hidden = false;
+      return false;
+    }
+  }
+  function renderGallery() {
+    const counts = visibleAlbums();
     if (album !== null && !counts.has(album)) album = null;
     const chips = byId('album-chips'), grid = byId('photo-grid'), bar = byId('album-bar'), empty = byId('gallery-empty');
-    if (!DATA.photos.length) { chips.hidden = true; bar.hidden = true; grid.innerHTML = ''; empty.hidden = false; return; }
+    const total = DATA.photos.length + previews.length;
+    if (!total) { chips.hidden = true; bar.hidden = true; grid.innerHTML = ''; empty.hidden = false; return; }
     empty.hidden = true; chips.hidden = false; bar.hidden = false;
-    let html = '<button class="chip-btn" type="button" data-all="1" aria-pressed="' + (album === null) + '">All photos<span class="n">' + DATA.photos.length + '</span></button>';
+    let html = '<button class="chip-btn" type="button" data-all="1" aria-pressed="' + (album === null) + '">All media<span class="n">' + total + '</span></button>';
     let i = 0;
     counts.forEach((n, name) => {
       html += '<button class="chip-btn" type="button" data-album-i="' + (i++) + '" aria-pressed="' + (album === name) + '">' + esc(name) + '<span class="n">' + n + '</span></button>';
     });
     chips.innerHTML = html;
     const list = shown();
-    byId('album-meta').innerHTML = '<b>' + esc(album === null ? 'All photos' : album) + '</b>' + list.length + (list.length === 1 ? ' photo' : ' photos');
+    const videos = list.filter(isVideo).length;
+    const photos = list.length - videos;
+    const details = [photos ? photos + (photos === 1 ? ' photo' : ' photos') : '', videos ? videos + (videos === 1 ? ' video' : ' videos') : ''].filter(Boolean).join(' · ');
+    byId('album-meta').innerHTML = '<b>' + esc(album === null ? 'All media' : album) + '</b>' + details;
     byId('zip-btn').textContent = album === null ? 'Download all (ZIP)' : 'Download album (ZIP)';
     grid.innerHTML = list.map((p, n) => {
       const w = Math.max(1, Math.round(Number(p.w)) || 3), h = Math.max(1, Math.round(Number(p.h)) || 2);
+      const video = isVideo(p);
+      const kind = video ? 'video' : 'photo';
+      const badge = video ? '<span class="ph-video-tag" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>Video</span>' : '';
       return '<figure class="ph">' +
-        '<button class="ph-open" type="button" data-open="' + n + '" aria-label="Open photo ' + (n + 1) + ' from ' + esc(p.album) + '">' +
-        '<img src="/_blob/' + p.thumb + '" alt="" loading="lazy" decoding="async" width="' + w + '" height="' + h + '"></button>' +
+        '<button class="ph-open" type="button" data-open="' + n + '"' + (video ? ' data-video' : '') + ' aria-label="Open ' + kind + ' ' + (n + 1) + ' from ' + esc(p.album) + '">' +
+        '<img src="' + displayUrl(p, 'thumb') + '" alt="" loading="lazy" decoding="async" width="' + w + '" height="' + h + '">' + badge + '</button>' +
         '<figcaption class="ph-cap"><span>' + esc(p.album) + '</span>' +
-        '<button class="icon-btn ph-dl" type="button" data-dl="' + n + '" aria-label="Download photo ' + (n + 1) + '">' + ICON_DL + '</button></figcaption>' +
+        '<button class="icon-btn ph-dl" type="button" data-dl="' + n + '" aria-label="Download ' + kind + ' ' + (n + 1) + '">' + ICON_DL + '</button></figcaption>' +
         '</figure>';
     }).join('');
     $$('img', grid).forEach((img) => img.addEventListener('error', () => { const f = img.closest('.ph'); if (f) f.classList.add('broken'); }, { once: true }));
@@ -988,85 +966,61 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     const b = e.target.closest('.chip-btn');
     if (!b) return;
     if (b.hasAttribute('data-all')) album = null;
-    else album = Array.from(albumCounts().keys())[parseInt(b.getAttribute('data-album-i'), 10)] || null;
+    else album = Array.from(visibleAlbums().keys())[parseInt(b.getAttribute('data-album-i'), 10)] || null;
     renderGallery();
   });
   byId('photo-grid').addEventListener('click', (e) => {
     const dl = e.target.closest('[data-dl]');
-    if (dl) { const i = +dl.getAttribute('data-dl'); const p = shown()[i]; if (p) downloadPhoto(p, i, dl); return; }
+    if (dl) { const i = +dl.getAttribute('data-dl'); const p = shown()[i]; if (p) downloadMedia(p, i); return; }
     const op = e.target.closest('[data-open]');
     if (op) openLB(shown(), +op.getAttribute('data-open'), op);
   });
 
   /* ---------- downloads ---------- */
-  const downloadsP = capP('downloads');
   function slug(s) {
     return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s_-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   }
   function fileNameFor(p, i) {
     const ext = ALLOWED[p.type] || 'jpg';
-    const base = slug(String(p.name || '').replace(/\.[^.]+$/, '')) || 'photo-' + (i + 1);
+    const base = slug(String(p.name || '').replace(/\.[^.]+$/, '')) || (isVideo(p) ? 'video-' : 'photo-') + (i + 1);
     return (slug(p.album) || 'sanju-1k') + '-' + base + '.' + ext;
   }
-  function busy(el, on) { if (!el) return; el.classList.toggle('is-busy', on); el.disabled = on; }
-  function dlError(e, isZip) {
-    const code = e && e.code;
-    const msg = {
-      declined: 'Download cancelled.',
-      rate_limited: 'Another download is waiting for your OK. Finish that one first.',
-      rejected_extension: isZip ? 'ZIP downloads are not available here. Download photos one by one instead.' : 'This file type cannot be downloaded here.',
-      extension_not_enabled: isZip ? 'ZIP downloads are switched off here. Download photos one by one instead.' : 'This file type is switched off here.',
-      too_large: 'This is too large to save as one file. Download the photos one by one.',
-      host_unavailable: 'This app cannot save files. Open the website in a browser or on a computer to download.',
-      fetch_failed: 'The photo could not be loaded. Check your connection and try again.',
-      zip_load: 'The ZIP tool could not load. Check your connection, or download photos one by one.'
-    }[code] || 'Downloads are not available in this view. Open the photo, then long-press or right-click it to save.';
-    toast(msg, code === 'declined' ? '' : 'err');
+  function saveDownload(url, filename) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
-  async function getBlob(p) {
-    const res = await fetch('/_blob/' + p.id);
-    if (!res.ok) throw { code: 'fetch_failed' };
-    return res.blob();
-  }
-  async function downloadPhoto(p, i, btn) {
-    const dl = await downloadsP;
-    if (!dl) { dlError(null, false); return; }
-    busy(btn, true);
-    try {
-      const blob = await getBlob(p);
-      const r = await dl.save({ filename: fileNameFor(p, i), data: blob });
-      if (r && r.status === 'saved') toast('Photo saved.', 'ok');
-    } catch (e) { dlError(e, false); }
-    finally { busy(btn, false); }
-  }
-  function loadJSZip() {
-    if (window.JSZip) return Promise.resolve(window.JSZip);
-    return new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-      s.onload = () => (window.JSZip ? resolve(window.JSZip) : reject({ code: 'zip_load' }));
-      s.onerror = () => reject({ code: 'zip_load' });
-      document.head.appendChild(s);
-    });
-  }
+  function downloadMedia(item, index) { saveDownload(displayUrl(item), fileNameFor(item, index)); }
   byId('zip-btn').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     const list = shown().slice();
     if (!list.length) return;
-    const dl = await downloadsP;
-    if (!dl) { dlError(null, true); return; }
+    const albumName = album;
     const label = btn.textContent;
     btn.disabled = true;
     let missed = 0;
+    let packedBytes = 0;
     try {
       btn.textContent = 'Preparing…';
-      const JSZip = await loadJSZip();
+      const { JSZip } = await galleryTools();
       const zip = new JSZip();
       const used = new Set();
       for (let i = 0; i < list.length; i++) {
         btn.textContent = 'Packing ' + (i + 1) + ' / ' + list.length;
         let blob;
-        try { blob = await getBlob(list[i]); } catch (err) { missed++; continue; }
+        try {
+          const response = await fetch(displayUrl(list[i]));
+          if (!response.ok) throw new Error('File unavailable');
+          blob = await response.blob();
+        } catch { missed++; continue; }
+        packedBytes += blob.size;
+        if (packedBytes > 150 * 1024 * 1024) {
+          toast('This album is too large for one ZIP. Download the files individually.', 'err');
+          return;
+        }
         const name = fileNameFor(list[i], i);
         const dot = name.lastIndexOf('.');
         let final = name, k = 2;
@@ -1074,17 +1028,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         used.add(final);
         zip.file(final, blob);
       }
-      if (missed === list.length) throw { code: 'fetch_failed' };
+      if (missed === list.length) throw new Error('Files unavailable');
       btn.textContent = 'Saving…';
       const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-      const r = await dl.save({ filename: (album === null ? 'editor-sanju-1k-photos' : (slug(album) || 'album')) + '.zip', data: blob });
-      if (r && r.status === 'saved') toast(missed ? 'ZIP saved. ' + missed + ' photo(s) could not be included.' : 'Album saved as a ZIP file.', 'ok');
-    } catch (err) { dlError(err, true); }
+      const url = URL.createObjectURL(blob);
+      saveDownload(url, (slug(albumName) || 'editor-sanju-1k-gallery') + '.zip');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      if (missed) toast(missed + ' file(s) could not be included in the ZIP.', 'err');
+    } catch { toast('The ZIP could not be prepared. Try downloading files one by one.', 'err'); }
     finally { btn.disabled = false; btn.textContent = label; }
   });
 
   /* ---------- lightbox ---------- */
-  const lb = byId('lightbox'), lbImg = byId('lb-img');
+  const lb = byId('lightbox'), lbImg = byId('lb-img'), lbVideo = byId('lb-video'), lbError = byId('lb-media-error');
   let lbList = [], lbIndex = 0, lbReturn = null;
   function openLB(list, i, from) {
     if (!list.length) return;
@@ -1097,17 +1053,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function closeLB() {
     lb.hidden = true;
     lbImg.removeAttribute('src');
-    if (byId('studio').hidden) document.body.classList.remove('no-scroll');
+    resetVideo();
+    document.body.classList.remove('no-scroll');
     if (lbReturn) lbReturn.focus();
+  }
+  function resetVideo() {
+    lbVideo.hidden = true;
+    lbError.hidden = true;
+    if (lbVideo.hasAttribute('src')) {
+      lbVideo.pause();
+      lbVideo.removeAttribute('src');
+      lbVideo.removeAttribute('poster');
+      lbVideo.load();
+    }
   }
   function showLB() {
     const p = lbList[lbIndex];
     if (!p) return;
-    lbImg.src = '/_blob/' + p.thumb;
-    lbImg.alt = p.album + ', photo ' + (lbIndex + 1);
-    const full = new Image();
-    full.onload = () => { if (lbList[lbIndex] === p) lbImg.src = full.src; };
-    full.src = '/_blob/' + p.id;
+    resetVideo();
+    if (isVideo(p)) {
+      lbImg.hidden = true;
+      lbImg.removeAttribute('src');
+      lbVideo.poster = displayUrl(p, 'thumb');
+      lbVideo.setAttribute('aria-label', p.name || p.album + ' video');
+      lbVideo.src = displayUrl(p);
+      lbVideo.hidden = false;
+    } else {
+      lbImg.hidden = false;
+      lbImg.src = displayUrl(p, 'thumb');
+      lbImg.alt = p.album + ', photo ' + (lbIndex + 1);
+      const full = new Image();
+      full.onload = () => { if (!lb.hidden && lbList[lbIndex] === p) lbImg.src = full.src; };
+      full.src = displayUrl(p);
+    }
     byId('lb-count').textContent = pad(lbIndex + 1) + ' / ' + pad(lbList.length);
     byId('lb-album').textContent = p.album;
     byId('lb-prev').disabled = lbList.length < 2;
@@ -1117,12 +1095,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   byId('lb-close').addEventListener('click', closeLB);
   byId('lb-prev').addEventListener('click', () => stepLB(-1));
   byId('lb-next').addEventListener('click', () => stepLB(1));
-  byId('lb-dl').addEventListener('click', (e) => { const p = lbList[lbIndex]; if (p) downloadPhoto(p, lbIndex, e.currentTarget); });
+  byId('lb-dl').addEventListener('click', () => { const p = lbList[lbIndex]; if (p) downloadMedia(p, lbIndex); });
+  lbVideo.addEventListener('error', () => { if (!lbVideo.hidden) lbError.hidden = false; });
+  lbVideo.addEventListener('loadeddata', () => { lbError.hidden = true; });
   byId('lb-stage').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeLB(); });
   let sx = null;
-  byId('lb-stage').addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  byId('lb-stage').addEventListener('pointerdown', (e) => { sx = e.target === lbVideo ? null : e.clientX; });
   byId('lb-stage').addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1); });
-  downloadsP.then((dl) => { if (!dl) byId('lb-hint').textContent = 'Long-press or right-click the photo to save it'; });
 
   /* ---------- header, nav, motion ---------- */
   const topbar = byId('topbar'), nav = byId('nav'), menuBtn = byId('menu-btn');
@@ -1187,367 +1166,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   document.addEventListener('keydown', (e) => {
     if (!lb.hidden) {
       if (e.key === 'Escape') closeLB();
+      else if (e.target === lbVideo) return;
       else if (e.key === 'ArrowLeft') stepLB(-1);
       else if (e.key === 'ArrowRight') stepLB(1);
       return;
     }
-    if (!byId('studio').hidden && e.key === 'Escape') { closeStudio(); return; }
+    if (byId('upload-dialog').open) return;
     if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
   });
 
   /* ---------- first render ---------- */
   renderProfile();
   renderRates();
-  renderGallery();
+  refreshGallery();
   renderQuote();
   initReveal();
 
-  /* =====================================================
-     Studio: only for people who can edit this artifact.
-     ===================================================== */
-  const assetsP = capP('assets');
-  const artifactP = capP('artifact');
-  let ASSETS = null;
-  let publishing = false;
-  const queue = [];
-  const removeSet = new Set();
-  const renames = {};
-  let manageNames = [];
-
-  function setStatus(t) { byId('studio-status').textContent = t; }
-  function openStudio(tab) {
-    byId('studio').hidden = false;
-    document.body.classList.add('no-scroll');
-    selectTab(tab || 'upload');
-    byId('studio-close').focus();
-  }
-  function closeStudio() {
-    byId('studio').hidden = true;
-    if (lb.hidden) document.body.classList.remove('no-scroll');
-    byId('studio-fab').focus();
-  }
-  function selectTab(name) {
-    $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === name)));
-    ['upload', 'manage', 'profile'].forEach((n) => { byId('tp-' + n).hidden = n !== name; });
-    if (name === 'manage') renderManage();
-    if (name === 'profile') renderProfileForm();
-  }
-
-  function stashPending() { ss('pending', queue.filter((i) => i.status === 'ready').map((i) => i.photo)); }
-  function renderAlbumList() { byId('album-list').innerHTML = Array.from(albumCounts().keys()).map((n) => '<option value="' + esc(n) + '"></option>').join(''); }
-
-  function renderQueue() {
-    const ul = byId('queue');
-    ul.innerHTML = queue.map((it) => {
-      let st = '', cls = '', act = '';
-      if (it.status === 'queued') { st = 'Waiting…'; cls = 'busy'; }
-      else if (it.status === 'uploading') { st = 'Uploading…'; cls = 'busy'; }
-      else if (it.status === 'ready') { st = 'Ready · ' + it.album; cls = 'ok'; act = '<button class="mini" type="button" data-rm="' + it.key + '">Remove</button>'; }
-      else { st = it.error || 'Upload failed.'; cls = 'err'; act = (it.file ? '<button class="mini" type="button" data-retry="' + it.key + '">Retry</button>' : '') + '<button class="mini" type="button" data-rm="' + it.key + '">Remove</button>'; }
-      return '<li class="q-item"><img src="' + esc(it.preview || '') + '" alt=""><div style="min-width:0"><div class="nm">' + esc(it.name) + '</div><div class="st ' + cls + '">' + esc(st) + '</div></div><div class="q-act">' + act + '</div></li>';
-    }).join('');
-    const ready = queue.filter((i) => i.status === 'ready').length;
-    const active = queue.some((i) => i.status === 'uploading' || i.status === 'queued');
-    const btn = byId('publish-up');
-    btn.disabled = !ready || active || publishing;
-    btn.textContent = ready ? 'Publish ' + ready + (ready === 1 ? ' photo' : ' photos') + ' to website' : 'Publish photos';
-    byId('up-hint').textContent = active ? 'Uploading. Keep this panel open.' : ready ? 'Everyone with the website link will see these once published.' : 'Photos appear on the website after you publish them.';
-    const badge = byId('fab-badge');
-    badge.hidden = !ready;
-    badge.textContent = String(ready);
-  }
-
-  function uploadMsg(code) {
-    return {
-      too_large: 'Over 20 MB. Export a smaller copy and try again.',
-      unsupported_type: 'File type not supported. Use JPG, PNG, WebP or GIF.',
-      quota_or_state: 'Storage is full. Remove old albums in Manage albums, then retry.',
-      rate_limited: 'Uploading too fast. Wait a moment, then retry.',
-      upstream_auth: 'Your sign-in expired. Reload the page and sign in again.',
-      store_unavailable: 'Storage is busy. Try again in a minute.',
-      not_granted: 'Uploading is not available in this view.',
-      capability_disabled: 'Uploading is not available in this view.',
-      capability_removed: 'Uploading is not available in this view.',
-      decode: 'This photo could not be read. Try exporting it again as JPG.'
-    }[code] || 'Upload failed. Check your connection and retry.';
-  }
-
-  function decodeImage(file) {
-    if (window.createImageBitmap) return createImageBitmap(file).catch(() => loadImg(file));
-    return loadImg(file);
-  }
-  function loadImg(file) {
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => { URL.revokeObjectURL(url); reject({ code: 'decode' }); };
-      img.src = url;
-    });
-  }
-  async function makeThumb(file) {
-    const src = await decodeImage(file);
-    const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
-    if (!w || !h) throw { code: 'decode' };
-    const scale = Math.min(1, 960 / Math.max(w, h));
-    const c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(w * scale));
-    c.height = Math.max(1, Math.round(h * scale));
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#1B212A';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(src, 0, 0, c.width, c.height);
-    if (src.close) src.close();
-    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84));
-    if (!blob) throw { code: 'decode' };
-    return { w, h, blob };
-  }
-  async function withRetry(fn) {
-    try { return await fn(); }
-    catch (e) { if (e && e.code === 'store_unavailable') { await sleep(900); return fn(); } throw e; }
-  }
-  async function uploadOne(it) {
-    it.status = 'uploading'; renderQueue();
+  async function openGalleryTools() {
+    const button = byId('upload-open');
+    button.disabled = true;
     try {
-      const t = await makeThumb(it.file);
-      const full = await withRetry(() => ASSETS.upload(it.file, { type: it.file.type }));
-      let thumb;
-      try { thumb = await withRetry(() => ASSETS.upload(t.blob, { type: 'image/jpeg' })); }
-      catch (e) { ASSETS.delete(full.id).catch(() => {}); throw e; }
-      it.photo = { id: full.id, thumb: thumb.id, album: it.album, name: String(it.name).slice(0, 120), type: ALLOWED[full.contentType] ? full.contentType : it.file.type, w: t.w, h: t.h, added: Date.now() };
-      it.status = 'ready';
-      it.file = null;
-      stashPending();
-    } catch (e) {
-      it.status = 'error';
-      it.error = uploadMsg(e && e.code);
-      if (e && ['not_granted', 'capability_disabled', 'capability_removed'].includes(e.code)) it.file = null;
-    }
-    renderQueue();
+      const tools = await galleryTools();
+      button.disabled = false;
+      await tools.openUpload({ albums: () => Array.from(albumCounts().keys()), refreshGallery, previewGallery });
+    } catch {
+      toast('The upload panel could not load. Please try again.', 'err');
+    } finally { button.disabled = false; }
   }
-  let pumping = false;
-  async function pump() {
-    if (pumping) return;
-    pumping = true;
-    try {
-      let next;
-      while ((next = queue.find((i) => i.status === 'queued'))) await uploadOne(next);
-    } finally { pumping = false; renderQueue(); }
-  }
-  function addFiles(files) {
-    const albumName = byId('up-album').value.trim().slice(0, 80);
-    if (!albumName) { toast('Type an album name first, for example “Rahul & Priya Wedding”.', 'err'); byId('up-album').focus(); return; }
-    Array.from(files || []).forEach((f) => {
-      const it = { key: Math.random().toString(36).slice(2), name: f.name || 'photo', album: albumName, file: f, status: 'queued', preview: URL.createObjectURL(f) };
-      if (!ALLOWED[f.type]) { it.status = 'error'; it.error = 'Use JPG, PNG, WebP or GIF photos.'; it.file = null; }
-      else if (f.size > MAX_BYTES) { it.status = 'error'; it.error = 'Over 20 MB. Export a smaller copy and try again.'; it.file = null; }
-      queue.push(it);
-    });
-    renderQueue();
-    pump();
-  }
-
-  /* Publishing: the page writes a new version of itself with the updated data. */
-  async function publishData(next) {
-    if (publishing) return false;
-    const art = await artifactP;
-    if (!art) { toast('Saving is not available in this view. Open the website in Claude, signed in as its owner.', 'err'); return false; }
-    publishing = true;
-    $$('#publish-up, #manage-save, #profile-save').forEach((b) => { b.disabled = true; });
-    setStatus('Publishing…');
-    const html = buildDoc(next);
-    try {
-      for (let attempt = 0; ; attempt++) {
-        try {
-          await art.publish(html);
-          setStatus('Published. Reloading…');
-          toast('Published. The website is reloading with your changes.', 'ok');
-          return true;
-        } catch (e) {
-          const known = ['conflict', 'not_writer', 'not_declared', 'too_large', 'invalid_content', 'read_only_path', 'rate_limited', 'consent_required', 'not_granted', 'capability_disabled', 'capability_removed', 'transform_error'];
-          if (attempt === 0 && !(e && known.includes(e.code))) { await sleep(700 + Math.random() * 900); continue; }
-          throw e;
-        }
-      }
-    } catch (e) {
-      const code = e && e.code;
-      if (code === 'conflict') { setStatus('A newer version exists.'); toast('A newer version was saved elsewhere. Reloading to it now; any uploaded photos will still be waiting in Studio.', 'err'); }
-      else if (['not_writer', 'not_granted', 'consent_required', 'capability_disabled', 'capability_removed', 'not_declared', 'read_only_path'].includes(code)) { setStatus('Read-only view.'); toast('This view is read-only, so changes cannot be saved here.', 'err'); }
-      else if (code === 'too_large') { setStatus('Too large.'); toast('The website got too large to save. Remove some photos or shorten text, then try again.', 'err'); }
-      else if (code === 'rate_limited') { setStatus('Saving too often.'); toast('Saving too often. Wait a minute, then publish again.', 'err'); }
-      else { setStatus('Could not publish.'); toast('Publishing failed. Check your connection and try again.', 'err'); }
-      return false;
-    } finally {
-      publishing = false;
-      renderQueue();
-      updateManageBtn();
-      byId('profile-save').disabled = false;
-    }
-  }
-
-  byId('publish-up').addEventListener('click', async () => {
-    const ready = queue.filter((i) => i.status === 'ready').map((i) => i.photo);
-    if (!ready.length) return;
-    const next = clone(DATA);
-    const ids = new Set(ready.map((p) => p.id));
-    next.photos = ready.concat(next.photos.filter((p) => !ids.has(p.id)));
-    stashPending();
-    await publishData(next);
-  });
-
-  /* Manage albums */
-  function changeCount() {
-    let n = removeSet.size;
-    Object.keys(renames).forEach((k) => { const v = (renames[k] || '').trim(); if (v && v !== k) n++; });
-    return n;
-  }
-  function updateManageBtn() {
-    const n = changeCount();
-    const btn = byId('manage-save');
-    btn.disabled = !n || publishing;
-    btn.textContent = n ? 'Save ' + n + (n === 1 ? ' change' : ' changes') : 'Save changes';
-    byId('manage-hint').textContent = removeSet.size ? removeSet.size + ' photo(s) will be deleted for good.' : '';
-  }
-  function renderManage() {
-    const counts = albumCounts();
-    manageNames = Array.from(counts.keys());
-    const box = byId('manage-list');
-    if (!manageNames.length) { box.innerHTML = '<p class="muted">No published photos yet. Upload an album first.</p>'; updateManageBtn(); return; }
-    box.innerHTML = manageNames.map((name, ai) => {
-      const photos = DATA.photos.filter((p) => p.album === name);
-      const allOn = photos.every((p) => removeSet.has(p.id));
-      return '<div class="m-album">' +
-        '<div class="m-head"><label class="field"><span>Album name · ' + photos.length + ' photos</span><input id="m-name-' + ai + '" data-rename="' + ai + '" maxlength="80" value="' + esc(renames[name] != null ? renames[name] : name) + '"></label>' +
-        '<button class="mini" type="button" data-rm-album="' + ai + '">' + (allOn ? 'Keep album' : 'Remove album') + '</button></div>' +
-        '<div class="m-thumbs">' + photos.map((p) => '<button class="m-th" type="button" data-toggle="' + esc(p.id) + '" aria-pressed="' + removeSet.has(p.id) + '" aria-label="Mark photo for removal"><img src="/_blob/' + p.thumb + '" alt="" loading="lazy"></button>').join('') + '</div>' +
-        '</div>';
-    }).join('');
-    updateManageBtn();
-  }
-  byId('manage-list').addEventListener('input', (e) => {
-    const inp = e.target.closest('[data-rename]');
-    if (!inp) return;
-    renames[manageNames[+inp.getAttribute('data-rename')]] = inp.value;
-    updateManageBtn();
-  });
-  byId('manage-list').addEventListener('click', (e) => {
-    const t = e.target.closest('[data-toggle]');
-    if (t) {
-      const id = t.getAttribute('data-toggle');
-      if (removeSet.has(id)) removeSet.delete(id); else removeSet.add(id);
-      t.setAttribute('aria-pressed', String(removeSet.has(id)));
-      updateManageBtn();
-      return;
-    }
-    const a = e.target.closest('[data-rm-album]');
-    if (a) {
-      const name = manageNames[+a.getAttribute('data-rm-album')];
-      const photos = DATA.photos.filter((p) => p.album === name);
-      const allOn = photos.every((p) => removeSet.has(p.id));
-      photos.forEach((p) => { if (allOn) removeSet.delete(p.id); else removeSet.add(p.id); });
-      renderManage();
-    }
-  });
-  byId('manage-save').addEventListener('click', async () => {
-    const next = clone(DATA);
-    const toDelete = [];
-    next.photos = next.photos.filter((p) => {
-      if (removeSet.has(p.id)) { toDelete.push(p.id, p.thumb); return false; }
-      return true;
-    }).map((p) => {
-      const r = (renames[p.album] || '').trim().slice(0, 80);
-      if (r && r !== p.album) p.album = r;
-      return p;
-    });
-    ss('delete', toDelete);
-    await publishData(next);
-  });
-
-  /* Prices & profile */
-  function renderProfileForm() {
-    byId('pf-services').innerHTML = DATA.services.map((s, i) =>
-      '<details class="pf-svc"><summary><span>' + esc(s.name) + '</span><span class="mono">' + esc(inr(s.price)) + '</span></summary>' +
-      '<div class="pf-grid">' +
-      '<label class="field"><span>Price (₹)</span><input id="pf-price-' + i + '" type="number" min="0" step="1" inputmode="numeric" value="' + (parseInt(s.price, 10) || 0) + '"></label>' +
-      '<label class="field"><span>Unit</span><input id="pf-unit-' + i + '" maxlength="40" value="' + esc(s.unit) + '"></label>' +
-      '<label class="field full"><span>Delivery time</span><input id="pf-del-' + i + '" maxlength="60" value="' + esc(s.delivery) + '"></label>' +
-      '<label class="field full"><span>Short description</span><textarea id="pf-blurb-' + i + '" rows="2" maxlength="240">' + esc(s.blurb) + '</textarea></label>' +
-      '<label class="field full"><span>What is included (one per line)</span><textarea id="pf-inc-' + i + '" rows="4">' + esc((s.includes || []).join('\n')) + '</textarea></label>' +
-      '</div></details>').join('');
-    byId('pf-bio').value = DATA.profile.bio;
-    byId('pf-details').value = DATA.profile.details.filter((d) => Array.isArray(d)).map((d) => d[0] + ': ' + (d[1] || '')).join('\n');
-  }
-  byId('profile-save').addEventListener('click', async () => {
-    const next = clone(DATA);
-    const val = (id) => (byId(id) ? byId(id).value.trim() : '');
-    next.services.forEach((s, i) => {
-      if (!byId('pf-price-' + i)) return;
-      const pr = parseInt(byId('pf-price-' + i).value, 10);
-      if (Number.isFinite(pr) && pr >= 0) s.price = Math.min(pr, 99999999);
-      s.unit = val('pf-unit-' + i) || s.unit;
-      s.delivery = val('pf-del-' + i) || s.delivery;
-      s.blurb = val('pf-blurb-' + i) || s.blurb;
-      const inc = byId('pf-inc-' + i).value.split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 8);
-      if (inc.length) s.includes = inc;
-    });
-    next.profile.bio = byId('pf-bio').value.trim().slice(0, 3000);
-    next.profile.details = byId('pf-details').value.split('\n').map((l) => {
-      const k = l.indexOf(':');
-      return k > 0 ? [l.slice(0, k).trim().slice(0, 40), l.slice(k + 1).trim().slice(0, 160)] : null;
-    }).filter((d) => d && d[0]).slice(0, 12);
-    await publishData(next);
-  });
-
-  /* Studio wiring */
-  byId('studio-fab').addEventListener('click', () => openStudio('upload'));
-  byId('empty-studio').addEventListener('click', () => openStudio('upload'));
-  byId('studio-close').addEventListener('click', closeStudio);
-  byId('studio-scrim').addEventListener('click', closeStudio);
-  $$('.tab').forEach((t) => t.addEventListener('click', () => selectTab(t.getAttribute('data-tab'))));
-  byId('up-files').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
-  const drop = byId('drop');
-  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
-  drop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
-  byId('queue').addEventListener('click', async (e) => {
-    const r = e.target.closest('[data-retry]');
-    if (r) { const it = queue.find((i) => i.key === r.getAttribute('data-retry')); if (it && it.file) { it.status = 'queued'; it.error = ''; renderQueue(); pump(); } return; }
-    const rm = e.target.closest('[data-rm]');
-    if (rm) {
-      const idx = queue.findIndex((i) => i.key === rm.getAttribute('data-rm'));
-      if (idx < 0) return;
-      const it = queue[idx];
-      queue.splice(idx, 1);
-      if (it.photo && ASSETS) { ASSETS.delete(it.photo.id).catch(() => {}); ASSETS.delete(it.photo.thumb).catch(() => {}); }
-      stashPending();
-      renderQueue();
-    }
-  });
-
-  assetsP.then(async (a) => {
-    if (!a) return;
-    ASSETS = a;
-    byId('studio-fab').hidden = false;
-    byId('empty-owner').hidden = false;
-    renderAlbumList();
-    const referenced = new Set();
-    DATA.photos.forEach((p) => { referenced.add(p.id); referenced.add(p.thumb); });
-    const pending = ss('pending');
-    if (Array.isArray(pending)) {
-      const waiting = pending.filter((p) => validPhoto(p) && !referenced.has(p.id));
-      waiting.forEach((p) => queue.push({ key: Math.random().toString(36).slice(2), name: p.name || 'photo', album: p.album, status: 'ready', photo: p, preview: '/_blob/' + p.thumb }));
-      ss('pending', waiting.length ? waiting : null);
-      if (waiting.length) toast(waiting.length + ' uploaded photo(s) are waiting to be published. Open Studio to publish them.');
-    }
-    const del = ss('delete');
-    if (Array.isArray(del) && del.length) {
-      ss('delete', null);
-      for (const id of del) {
-        if (okId(id) && !referenced.has(id)) { try { await a.delete(id); } catch (e) { /* already gone or not allowed */ } }
-      }
-    }
-    renderQueue();
-  });
+  byId('upload-open').addEventListener('click', openGalleryTools);
+  if (/(?:^|[&#])(?:access_token|confirmation_token|recovery_token|invite_token|email_change_token)=/.test(location.hash)) openGalleryTools();
 })();
 </script>
 
