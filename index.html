@@ -1,0 +1,1554 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Editor Sanju 1k</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="Editor Sanju 1k: wedding films, cinematic photography, reels, video and photo editing."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style id="site-css">
+/* Layout: a cinema monitor. Viewfinder hero, clapperboard details slate, rate card split On set / Post, contact-sheet gallery, quote builder. Single dark look by choice (edit suites are dark rooms). */
+:root{
+  --ink:#0C0F14;
+  --bar:#06080B;
+  --panel:#141920;
+  --panel-2:#1B212A;
+  --band:#10141A;
+  --line:#28303B;
+  --line-hi:#3A4350;
+  --text:#EEE8DE;
+  --text-2:#CFC8BC;
+  --muted:#99A2AE;
+  --tungsten:#F3A64C;
+  --tungsten-hi:#F8BA6C;
+  --tungsten-soft:rgba(243,166,76,.14);
+  --tungsten-line:rgba(243,166,76,.45);
+  --on-tungsten:#1B1206;
+  --teal:#5DBAC4;
+  --teal-line:rgba(93,186,196,.45);
+  --rec:#EB4A4F;
+  --rec-soft:rgba(235,74,79,.16);
+  --green:#4CC38A;
+  --green-soft:rgba(76,195,138,.15);
+  --glass:rgba(12,15,20,.8);
+  --glass-soft:rgba(238,232,222,.04);
+  --scrim:rgba(4,6,9,.74);
+  --lb:rgba(5,7,10,.96);
+  --shadow:0 14px 40px rgba(0,0,0,.45);
+  --display:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px;
+  --r-sm:10px;
+  --wrap:1200px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.no-scroll{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--tungsten);color:var(--on-tungsten)}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--mono)}
+.skip{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:120;background:var(--tungsten);color:var(--on-tungsten);padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:not(:focus){clip-path:inset(50%);opacity:0;pointer-events:none}
+.linklike{background:none;border:0;padding:0;color:var(--tungsten);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- Header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:61;background:var(--ink)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar-in{position:relative;display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand-rec{width:10px;height:10px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px var(--rec-soft);animation:blink 1.6s ease-in-out infinite}
+.brand-name{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.brand-name em{font-style:normal;color:var(--tungsten)}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--text);background:var(--panel-2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-hi);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:960px){
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:10px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));background:var(--ink);border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex;animation:drop .25s ease}
+  .nav a{font-size:18px;padding:12px 14px;border-radius:10px}
+  .menu-btn{display:inline-flex}
+}
+@media (max-width:480px){.nav-cta{display:none}}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .2s,border-color .2s,color .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--tungsten);color:var(--on-tungsten)}
+.btn-primary:hover{background:var(--tungsten-hi)}
+.btn-ghost{border-color:var(--line-hi);background:var(--glass-soft)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-outline{border-color:var(--line-hi);background:transparent}
+.btn-outline:hover{border-color:var(--tungsten);color:var(--tungsten)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg{flex:none;transition:transform .25s}
+.btn:hover svg.go{transform:translateX(3px)}
+.btn.is-busy{pointer-events:none;opacity:.7}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+.icon-btn{flex:none;width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--line-hi);background:var(--glass);color:var(--text);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.icon-btn:hover{background:var(--tungsten);color:var(--on-tungsten);border-color:var(--tungsten)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.is-busy{animation:pulse 1s ease-in-out infinite;pointer-events:none}
+
+/* ---------- Hero / viewfinder ---------- */
+.hero{padding-block:18px 0}
+.viewfinder{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;border:1px solid var(--line);display:flex;flex-direction:column;background:
+  radial-gradient(55% 75% at 88% 8%, rgba(243,166,76,.26), transparent 62%),
+  radial-gradient(65% 90% at 0% 100%, rgba(93,186,196,.20), transparent 60%),
+  linear-gradient(160deg,#151C26,#0A0D12 72%)}
+.vf-glow{position:absolute;z-index:-1;width:70%;aspect-ratio:1;right:-18%;top:-40%;border-radius:50%;background:radial-gradient(circle,rgba(243,166,76,.30),rgba(235,74,79,.08) 45%,transparent 70%);filter:blur(10px);animation:leak 14s ease-in-out infinite alternate}
+.vf-grain{position:absolute;z-index:-1;inset:-50%;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain .9s steps(6) infinite}
+.vf-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 22px;background:var(--bar);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.vf-top{animation:barTop .9s cubic-bezier(.2,.7,.2,1) both}
+.vf-bottom{animation:barBottom .9s cubic-bezier(.2,.7,.2,1) both}
+.vf-bar .hud-end{margin-left:auto}
+.rec{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.rec b{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.2s ease-in-out infinite}
+.tc{color:var(--text);font-weight:500;letter-spacing:.06em}
+.af{padding:2px 7px;border:1px solid var(--line-hi);border-radius:4px;animation:blink .5s ease-in-out 3}
+.af.lock{border-color:var(--green);color:var(--green);animation:none}
+.vf-stage{position:relative;padding:clamp(52px,8vw,108px) clamp(24px,6vw,84px)}
+.vf-safe{position:absolute;inset:16px;border:1px dashed rgba(238,232,222,.12);border-radius:4px;pointer-events:none}
+.vf-safe span{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,232,222,.32)}
+.vf-corner{position:absolute;width:26px;height:26px;border:2px solid var(--text);opacity:.75;pointer-events:none}
+.c-tl{left:30px;top:30px;border-right:0;border-bottom:0}
+.c-tr{right:30px;top:30px;border-left:0;border-bottom:0}
+.c-bl{left:30px;bottom:30px;border-right:0;border-top:0}
+.c-br{right:30px;bottom:30px;border-left:0;border-top:0}
+.hero-copy{position:relative;max-width:920px}
+.eyebrow{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tungsten)}
+.hero-title{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:.005em;margin:16px 0 22px;font-size:clamp(76px,15vw,212px);animation:rack 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero-title .t1{display:block;font-size:.4em;font-weight:700;letter-spacing:.34em;color:transparent;-webkit-text-stroke:1.4px var(--text);margin-bottom:.1em}
+.hero-title .t2{display:block}
+.hero-title .k{color:var(--tungsten)}
+.hero-sub{max-width:50ch;margin:0 0 30px;font-size:clamp(16px,1.6vw,19px);color:var(--text-2)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.meter{position:relative;display:inline-grid;gap:3px;width:150px}
+.m-ticks{display:flex;justify-content:space-between;align-items:flex-end;height:7px}
+.m-ticks i{width:1px;height:5px;background:var(--muted)}
+.m-ticks i:nth-child(odd){height:7px}
+.m-lbl{display:flex;justify-content:space-between;font-size:9px;letter-spacing:0}
+.m-lbl i{font-style:normal;width:0;display:flex;justify-content:center}
+.m-needle{position:absolute;top:-3px;left:50%;width:2px;height:12px;margin-left:-1px;background:var(--tungsten);border-radius:1px;animation:needle 5s ease-in-out infinite}
+@media (max-width:640px){
+  .vf-bar{gap:12px;padding:11px 16px;font-size:11px}
+  .hud-opt{display:none}
+  .vf-corner{width:18px;height:18px}
+  .c-tl,.c-bl{left:22px}.c-tr,.c-br{right:22px}.c-tl,.c-tr{top:22px}.c-bl,.c-br{bottom:22px}
+  .vf-safe{inset:10px}
+}
+
+/* ---------- Ticker ---------- */
+.ticker{position:relative;margin-top:22px;border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding-block:20px}
+.ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 26px)}
+.ticker::before{top:5px}
+.ticker::after{bottom:5px}
+.ticker-track{display:flex;width:max-content;animation:tick 42s linear infinite}
+.ticker-track span{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,36px);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.ticker-track span::after{content:"";width:9px;height:9px;background:var(--tungsten);transform:rotate(45deg)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ---------- Sections ---------- */
+.section{padding-block:clamp(76px,10vw,128px)}
+.section-alt{background:var(--band);border-block:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tungsten)}
+.kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(46px,7vw,88px);line-height:.9;letter-spacing:.01em;margin:0 0 20px;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;font-size:17px;margin:0}
+.sec-head{margin-bottom:clamp(36px,5vw,56px)}
+.reveal{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js-reveal .reveal:not(.in){transform:translateY(22px)}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,5vw,76px);align-items:start}
+.bio p{max-width:62ch;margin:0 0 18px;font-size:17px;line-height:1.75;color:var(--text-2)}
+.bio p:first-child{font-size:clamp(20px,2vw,24px);line-height:1.5;color:var(--text)}
+.skills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0}
+.chip{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line-hi);color:var(--text-2);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--tungsten);color:var(--tungsten)}
+.slate{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.slate-stick{height:40px;background:repeating-linear-gradient(-55deg,var(--text) 0 24px,var(--bar) 24px 48px);transform-origin:0 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.slate:hover .slate-stick{transform:rotate(-5deg)}
+.slate.in .slate-stick{animation:clap .9s .3s cubic-bezier(.3,1.6,.5,1) both}
+.slate-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.slate-head div{padding:12px 16px;border-right:1px solid var(--line);min-width:0}
+.slate-head div:last-child{border-right:0}
+.slate-head small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.slate-head b{font-family:var(--display);font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.slate-grid{margin:0;padding:4px 0}
+.slate-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 18px;border-bottom:1px dashed var(--line)}
+.slate-row:last-child{border-bottom:0}
+.slate-row dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.slate-row dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.slate-links{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line)}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.slate-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* ---------- Rate card ---------- */
+.rate-group+.rate-group{margin-top:56px}
+.group-title{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-family:var(--display);font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:6px;border:1px solid}
+.tag-set{color:var(--tungsten);border-color:var(--tungsten-line)}
+.tag-post{color:var(--teal);border-color:var(--teal-line)}
+.rate-grid{display:grid;gap:16px}
+.rate-grid.set{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rate-grid.post{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rate{position:relative;display:flex;flex-direction:column;gap:16px;padding:26px 24px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);transition:transform .3s ease,border-color .3s ease,background .3s ease;min-width:0}
+.rate::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:2px;background:var(--tungsten);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.post .rate::before{background:var(--teal)}
+.rate:hover{transform:translateY(-5px);border-color:var(--line-hi);background:var(--panel-2)}
+.rate:hover::before{transform:scaleX(1)}
+.rate-name{font-family:var(--display);font-size:32px;font-weight:800;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.03em}
+.rate-blurb{color:var(--muted);margin:0;font-size:15px}
+.rate-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding-block:14px;border-block:1px dashed var(--line)}
+.rate-price .from{width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rate-price strong{font-family:var(--display);font-weight:800;font-size:48px;line-height:1;color:var(--tungsten);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rate-price .unit{color:var(--muted);font-size:14px}
+.rate-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;color:var(--text-2)}
+.rate-list li{position:relative;padding-left:22px}
+.rate-list li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border:1.5px solid var(--tungsten);border-radius:2px}
+.post .rate-list li::before{border-color:var(--teal)}
+.rate-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px}
+.delivery{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.add-q.added{border-color:var(--tungsten);color:var(--tungsten)}
+.fineprint{margin:32px 0 0;color:var(--muted);font-size:14px;max-width:84ch}
+@media (max-width:1180px){.rate-grid.post{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.rate-grid.set{grid-template-columns:repeat(2,minmax(0,1fr))}.rate-grid.set .rate:first-child{grid-column:1/-1}}
+@media (max-width:640px){.rate-grid.set,.rate-grid.post{grid-template-columns:minmax(0,1fr)}.rate-grid.set .rate:first-child{grid-column:auto}}
+
+/* ---------- Process ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,var(--tungsten),var(--teal))}
+.step{position:relative;padding-right:22px;min-width:0}
+.step-tc{display:block;height:28px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.step-dot{display:block;position:relative;z-index:1;width:16px;height:16px;margin:10px 0 22px;border-radius:50%;background:var(--ink);border:2px solid var(--tungsten);transition:background .3s,transform .3s}
+.step:hover .step-dot{background:var(--tungsten);transform:scale(1.25)}
+.step h3{font-family:var(--display);font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px;line-height:1}
+.step p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:860px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:30px}
+  .steps::before{left:7px;right:auto;top:6px;bottom:6px;width:2px;height:auto;background:linear-gradient(180deg,var(--tungsten),var(--teal))}
+  .step{padding:0 0 0 38px}
+  .step-tc{height:auto;margin-bottom:4px}
+  .step-dot{position:absolute;left:0;top:2px;margin:0}
+}
+
+/* ---------- Gallery ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:16px;scrollbar-width:thin}
+.chip-btn{flex:none;border:1px solid var(--line-hi);background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip-btn:hover{color:var(--text);border-color:var(--text)}
+.chip-btn[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
+.chip-btn .n{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:8px}
+.album-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
+.album-bar p{margin:0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.album-bar p b{font-family:var(--body);font-size:16px;color:var(--text);margin-right:10px}
+.grid{columns:3 260px;column-gap:14px}
+.ph{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--panel-2)}
+.ph-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:32px 10px 10px 14px;background:linear-gradient(transparent,var(--scrim));font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.ph-cap span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph:hover .ph-cap,.ph:focus-within .ph-cap{opacity:1;transform:none}
+.ph-cap .icon-btn{pointer-events:auto}
+@media (hover:none){.ph-cap{opacity:1;transform:none}}
+.ph.broken .ph-open{display:grid;place-items:center;min-height:180px;cursor:default}
+.ph.broken img{display:none}
+.ph.broken .ph-open::after{content:"Photo unavailable";color:var(--muted);font-size:13px}
+.empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:34px;border:1px dashed var(--line-hi);border-radius:var(--r)}
+.empty h3{font-family:var(--display);font-size:34px;font-weight:800;text-transform:uppercase;margin:0 0 8px;line-height:1}
+.empty p{margin:0 0 8px;color:var(--muted);max-width:56ch}
+.contact-sheet{width:190px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;background:var(--panel-2);border-radius:8px;transform:rotate(-3deg)}
+.contact-sheet i{aspect-ratio:3/2;border-radius:3px;background:linear-gradient(135deg,var(--line-hi),var(--panel));animation:sheet 2.4s ease-in-out infinite}
+.contact-sheet i:nth-child(3n+2){animation-delay:.3s}
+.contact-sheet i:nth-child(3n){animation-delay:.6s}
+@media (max-width:620px){.empty{grid-template-columns:minmax(0,1fr);padding:24px}}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;gap:8px;background:var(--lb);padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));animation:fade .25s ease}
+.lb-top,.lb-bottom{display:flex;align-items:center;gap:12px;min-height:50px}
+.lb-top{justify-content:space-between}
+.lb-info{min-width:0;display:flex;gap:14px;align-items:baseline}
+.lb-count{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none}
+.lb-album{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-stage{position:relative;flex:1 1 0;min-height:0;touch-action:pan-y}
+.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none;animation:fade .3s ease}
+.lb-bottom{justify-content:center}
+.lb-hint{flex:1;margin:0;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ---------- Quote ---------- */
+.quote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,48px);align-items:start}
+.q-list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.q-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--panel);transition:background .2s}
+.q-row:last-child{border-bottom:0}
+.q-row.on{background:var(--panel-2)}
+.q-row.on .q-name{color:var(--tungsten)}
+.q-info{min-width:0}
+.q-name{display:block;font-weight:700;transition:color .2s}
+.q-price{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.stepper{display:flex;align-items:center;flex:none;border:1px solid var(--line-hi);border-radius:999px}
+.stepper button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:19px;line-height:1;border-radius:50%;transition:color .2s,background .2s}
+.stepper button:hover{color:var(--tungsten);background:var(--tungsten-soft)}
+.stepper output{min-width:26px;text-align:center;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.q-card{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));display:grid;gap:16px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.q-title{font-family:var(--display);font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0;line-height:1}
+.q-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.q-lines li{display:flex;justify-content:space-between;gap:12px}
+.q-lines li span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-lines .q-empty{color:var(--muted)}
+.q-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed var(--line-hi);color:var(--muted);font-size:14px}
+.q-total strong{font-family:var(--display);font-size:50px;font-weight:800;line-height:1;color:var(--tungsten);font-variant-numeric:tabular-nums}
+.q-actions{display:flex;flex-wrap:wrap;gap:10px}
+.q-clear{justify-self:start;font-size:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field>span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{width:100%;min-width:0;background:var(--ink);border:1px solid var(--line-hi);border-radius:10px;color:var(--text);padding:11px 13px;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field textarea{resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--tungsten);box-shadow:0 0 0 3px var(--tungsten-soft)}
+.field textarea[readonly]{font-family:var(--mono);font-size:12.5px;color:var(--text-2)}
+.fields-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:900px){.quote{grid-template-columns:minmax(0,1fr)}.q-card{position:static}}
+@media (max-width:480px){.fields-2{grid-template-columns:minmax(0,1fr)}.q-row{padding:14px}}
+
+/* ---------- Connect ---------- */
+.connect-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.link-card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:16px;min-height:260px;padding:28px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.link-card::after{content:"";position:absolute;z-index:-1;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(var(--c-soft),transparent 70%);opacity:0;transform:scale(.6);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.link-card:hover{transform:translateY(-6px);border-color:var(--c)}
+.link-card:hover::after{opacity:1;transform:scale(1.2)}
+.lc-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--c-soft);color:var(--c)}
+.lc-name{font-family:var(--display);font-size:42px;font-weight:800;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.02em}
+.lc-desc{margin:0;color:var(--muted);font-size:15px}
+.lc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13px;color:var(--text-2)}
+.lc-foot span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-open{display:inline-flex;align-items:center;gap:8px;color:var(--c);font-weight:600;flex:none}
+.lc-open svg{transition:transform .3s}
+.link-card:hover .lc-open svg{transform:translateX(5px)}
+.lc-yt{--c:var(--rec);--c-soft:var(--rec-soft)}
+.lc-ig{--c:var(--tungsten);--c-soft:var(--tungsten-soft)}
+.lc-wa{--c:var(--green);--c-soft:var(--green-soft)}
+@media (max-width:900px){.connect-grid{grid-template-columns:minmax(0,1fr)}.link-card{min-height:0}}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--line);padding-block:48px 40px}
+.footer-word{margin:0 0 30px;font-family:var(--display);font-weight:800;font-size:clamp(64px,14vw,180px);line-height:.82;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--line-hi);letter-spacing:.01em;transition:-webkit-text-stroke-color .4s}
+.footer-word:hover{-webkit-text-stroke-color:var(--tungsten)}
+.footer-in{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.footer-links a{text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--tungsten)}
+
+/* ---------- Studio (editors only) ---------- */
+.studio-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;border:1px solid var(--tungsten);background:var(--bar);color:var(--text);font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.studio-fab:hover{transform:translateY(-2px)}
+.studio-fab .dot{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1.6s ease-in-out infinite}
+.studio-fab .badge{font-family:var(--mono);font-size:12px;background:var(--tungsten);color:var(--on-tungsten);border-radius:999px;padding:1px 8px}
+.studio{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end}
+.studio-scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .25s ease}
+.studio-panel{position:relative;display:flex;flex-direction:column;width:min(580px,100%);height:100%;background:var(--ink);border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:slideIn .4s cubic-bezier(.2,.7,.2,1)}
+.studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 14px}
+.studio-head h2{margin:0;font-family:var(--display);font-size:36px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.03em}
+.studio-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:color .2s,border-color .2s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--tungsten)}
+.tp{flex:1;overflow-y:auto;padding:20px 22px 32px;display:grid;align-content:start;gap:16px}
+.studio-status{margin:0;padding:10px 22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.drop{position:relative;display:grid;place-items:center;gap:6px;padding:34px 18px;text-align:center;border:1.5px dashed var(--line-hi);border-radius:var(--r);background:var(--panel);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--tungsten);background:var(--tungsten-soft)}
+.drop strong{font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+.drop svg{color:var(--tungsten)}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.q-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);animation:fade .3s ease}
+.q-item img{width:52px;height:52px;object-fit:cover;border-radius:6px;background:var(--panel-2)}
+.q-item .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-item .st{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.q-item .st.err{color:var(--rec)}
+.q-item .st.ok{color:var(--green)}
+.q-item .st.busy::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border:2px solid var(--tungsten);border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .8s linear infinite}
+.q-act{display:flex;gap:6px}
+.mini{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;border:1px solid var(--line-hi);background:transparent;cursor:pointer;font-weight:600}
+.mini:hover{border-color:var(--tungsten);color:var(--tungsten)}
+.studio-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:13px}
+.m-album{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.m-head{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.m-head .field{flex:1 1 220px}
+.m-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.m-th{position:relative;padding:0;border:0;border-radius:6px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--panel-2)}
+.m-th img{width:100%;height:100%;object-fit:cover}
+.m-th[aria-pressed="true"]{outline:2px solid var(--rec);outline-offset:-2px}
+.m-th[aria-pressed="true"]::after{content:"Remove";position:absolute;inset:0;display:grid;place-items:center;background:var(--rec-soft);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);font-size:11px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.06em}
+.pf-svc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
+.pf-svc summary{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;cursor:pointer;font-weight:700;list-style:none}
+.pf-svc summary::-webkit-details-marker{display:none}
+.pf-svc summary::after{content:"+";font-family:var(--mono);color:var(--tungsten)}
+.pf-svc[open] summary::after{content:"\2212"}
+.pf-svc summary .mono{margin-left:auto;color:var(--tungsten);font-size:14px}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:4px 16px 16px}
+.pf-grid .full{grid-column:1/-1}
+.sub-h{margin:8px 0 0;font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.muted{color:var(--muted);margin:0;font-size:14px}
+
+/* ---------- Toasts ---------- */
+.toasts{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100;display:grid;gap:8px;width:min(460px,calc(100% - 32px));pointer-events:none}
+.toast{pointer-events:auto;padding:12px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line-hi);font-size:14px;box-shadow:var(--shadow);animation:toastIn .35s cubic-bezier(.2,.7,.2,1)}
+.toast.ok{border-color:var(--green)}
+.toast.err{border-color:var(--rec)}
+.toast.out{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+
+/* ---------- Motion ---------- */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes slideIn{from{transform:translateX(40px);opacity:.4}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes barTop{from{transform:translateY(-100%)}}
+@keyframes barBottom{from{transform:translateY(100%)}}
+@keyframes rack{0%{filter:blur(9px);letter-spacing:.05em}55%{filter:blur(1.5px)}100%{filter:blur(0);letter-spacing:.005em}}
+@keyframes leak{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-14%,18%) scale(1.15)}100%{transform:translate(-30%,6%) scale(.95)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-4%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
+@keyframes needle{0%,100%{left:50%}20%{left:44%}35%{left:56%}55%{left:48%}75%{left:53%}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes clap{0%{transform:rotate(-14deg)}55%{transform:rotate(0)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes sheet{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .js-reveal .reveal:not(.in){transform:none}
+}
+</style>
+<div id="app"></div>
+<script type="text/html" id="site-markup">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home" aria-label="Editor Sanju 1k home">
+      <span class="brand-rec" aria-hidden="true"></span>
+      <span class="brand-name">Editor Sanju <em>1k</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#rates">Rate card</a>
+      <a href="#process">Booking</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#quote">Get a quote</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <a class="btn btn-sm btn-primary nav-cta" href="#quote">Book a date</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="wrap">
+    <div class="viewfinder">
+      <div class="vf-glow" aria-hidden="true"></div>
+      <div class="vf-grain" aria-hidden="true"></div>
+      <div class="vf-bar vf-top" aria-hidden="true">
+        <span class="rec"><b></b>Rec</span>
+        <span class="tc" id="timecode">00:00:00:00</span>
+        <span class="hud-opt">4K UHD · 24p</span>
+        <span class="af" id="af">AF</span>
+        <span class="hud-end">A-cam</span>
+      </div>
+      <div class="vf-stage">
+        <div class="vf-safe" aria-hidden="true"><span>Title safe</span></div>
+        <i class="vf-corner c-tl" aria-hidden="true"></i><i class="vf-corner c-tr" aria-hidden="true"></i><i class="vf-corner c-bl" aria-hidden="true"></i><i class="vf-corner c-br" aria-hidden="true"></i>
+        <div class="hero-copy">
+          <p class="eyebrow">Video editor · Cinematic photographer · Camera operator</p>
+          <h1 class="hero-title"><span class="t1">Editor</span><span class="t2">Sanju <span class="k">1k</span></span></h1>
+          <p class="hero-sub">Wedding films, reels and photographs, shot with care on the day and finished frame by frame in the edit.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#rates">See the rate card <svg class="go" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost" href="#gallery">Open the gallery</a>
+          </div>
+        </div>
+      </div>
+      <div class="vf-bar vf-bottom" aria-hidden="true">
+        <span>f/1.8</span><span>1/50</span><span>ISO 400</span><span class="hud-opt">5600K</span>
+        <span class="meter"><span class="m-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="m-lbl"><i>-2</i><i>-1</i><i>0</i><i>+1</i><i>+2</i></span><b class="m-needle"></b></span>
+        <span class="hud-end hud-opt">A001_C012</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Wedding films</span><span>Wedding shoots</span><span>Cinematic photography</span><span>Reel edits</span><span>Video editing</span><span>Photo editing</span><span>Camera exposing</span>
+    <span>Wedding films</span><span>Wedding shoots</span><span>Cinematic photography</span><span>Reel edits</span><span>Video editing</span><span>Photo editing</span><span>Camera exposing</span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-main reveal">
+      <p class="kicker">About</p>
+      <h2 class="h2">Hi, I'm Sanju</h2>
+      <div class="bio" id="bio"></div>
+      <ul class="skills" aria-label="What I do">
+        <li class="chip">Wedding films</li><li class="chip">Pre-wedding shoots</li><li class="chip">Reels &amp; shorts</li><li class="chip">Colour grading</li><li class="chip">Photo retouching</li><li class="chip">Camera operating</li><li class="chip">Sound &amp; music sync</li>
+      </ul>
+    </div>
+    <aside class="slate reveal" aria-label="Sanju's details">
+      <div class="slate-stick" aria-hidden="true"></div>
+      <div class="slate-head">
+        <div><small>DOP / Editor</small><b>Sanju</b></div>
+        <div><small>Frame rate</small><b>24 fps</b></div>
+        <div><small>Date</small><b id="slate-date">--.--.--</b></div>
+      </div>
+      <dl class="slate-grid" id="details"></dl>
+      <div class="slate-links">
+        <a class="btn btn-sm btn-outline" href="https://www.youtube.com/channel/UCbeoUS6m40X9Y3e9_BoFa2Q" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn btn-sm btn-outline" href="https://www.instagram.com/sr_sanju.1k?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-sm btn-outline" href="https://chat.whatsapp.com/G7OreUWXg05IBlj405fHMK?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt" id="rates">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Rate card · 2026</p>
+      <h2 class="h2">Services &amp; prices</h2>
+      <p class="lede">Starting rates in Indian rupees for every service I offer. Packages can be shaped around your event. Tap “Add to quote” on anything you need and your estimate builds further down the page.</p>
+    </div>
+    <div class="rate-group">
+      <h3 class="group-title"><span class="tag tag-set">On set</span>Shooting</h3>
+      <div class="rate-grid set" id="rates-set"></div>
+    </div>
+    <div class="rate-group">
+      <h3 class="group-title"><span class="tag tag-post">Post</span>Editing</h3>
+      <div class="rate-grid post" id="rates-post"></div>
+    </div>
+    <p class="fineprint">A 50% advance confirms your date and the balance is due on delivery. Travel and stay outside the city are charged at actual cost. The final price depends on hours, locations and deliverables, and is agreed in writing before the shoot.</p>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Booking</p>
+      <h2 class="h2">How booking works</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-tc">Day 0</span><span class="step-dot" aria-hidden="true"></span><h3>Enquire</h3><p>Send your date, city and the services you need on Instagram or WhatsApp. Build an estimate below first if you like.</p></li>
+      <li class="step reveal"><span class="step-tc">Booking</span><span class="step-dot" aria-hidden="true"></span><h3>Confirm</h3><p>A 50% advance locks your date. You get a written plan with timings and deliverables.</p></li>
+      <li class="step reveal"><span class="step-tc">Event day</span><span class="step-dot" aria-hidden="true"></span><h3>Shoot</h3><p>On-set coverage with a planned shot list, controlled exposure and clean audio.</p></li>
+      <li class="step reveal"><span class="step-tc">+3 to 20 days</span><span class="step-dot" aria-hidden="true"></span><h3>Edit</h3><p>Colour, sound and pacing. You review a preview and ask for changes.</p></li>
+      <li class="step reveal"><span class="step-tc">Delivery</span><span class="step-dot" aria-hidden="true"></span><h3>Download</h3><p>Your photos go up in your own album in the gallery here, ready to download one by one or as a ZIP.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Gallery · Client downloads</p>
+      <h2 class="h2">Albums</h2>
+      <p class="lede">Find your album, open any photo full size and download it. “Download album” saves every photo in the album as one ZIP file.</p>
+    </div>
+    <div class="chips" id="album-chips" role="group" aria-label="Albums" hidden></div>
+    <div class="album-bar" id="album-bar" hidden>
+      <p id="album-meta"></p>
+      <button class="btn btn-sm btn-primary" id="zip-btn" type="button">Download album (ZIP)</button>
+    </div>
+    <div class="grid" id="photo-grid"></div>
+    <div class="empty" id="gallery-empty" hidden>
+      <div class="contact-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h3>No albums yet</h3>
+        <p>Sanju uploads each client's edited photos here after delivery. Check back on your delivery date, or ask for your album on Instagram.</p>
+        <p id="empty-owner" hidden>You can edit this site. Open <button class="linklike" id="empty-studio" type="button">Studio</button> to upload your first album.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quote">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Get a quote</p>
+      <h2 class="h2">Build your estimate</h2>
+      <p class="lede">Choose services and quantities. The total updates as you go. Copy the enquiry and send it to Sanju on Instagram or WhatsApp.</p>
+    </div>
+    <div class="quote">
+      <div class="q-list" id="q-list"></div>
+      <form class="q-card" id="q-form" novalidate>
+        <h3 class="q-title">Your estimate</h3>
+        <ul class="q-lines" id="q-lines"></ul>
+        <div class="q-total"><span>Estimated total</span><strong id="q-total">₹0</strong></div>
+        <div class="fields-2">
+          <label class="field"><span>Your name</span><input id="q-name" autocomplete="name" placeholder="e.g. Priya Sharma"></label>
+          <label class="field"><span>Event date</span><input id="q-date" type="date"></label>
+        </div>
+        <label class="field"><span>City or venue</span><input id="q-city" placeholder="e.g. Jaipur"></label>
+        <label class="field"><span>Enquiry message</span><textarea id="q-text" rows="8" readonly></textarea></label>
+        <div class="q-actions">
+          <button class="btn btn-primary" type="submit" id="q-copy">Copy enquiry</button>
+          <a class="btn btn-ghost" href="https://ig.me/m/sr_sanju.1k" target="_blank" rel="noopener">Message on Instagram</a>
+          <a class="btn btn-ghost" href="https://chat.whatsapp.com/G7OreUWXg05IBlj405fHMK?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp group</a>
+        </div>
+        <button class="linklike q-clear" type="button" id="q-clear">Clear estimate</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="connect">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Connect</p>
+      <h2 class="h2">Follow the work</h2>
+      <p class="lede">Every link opens in a new tab.</p>
+    </div>
+    <div class="connect-grid">
+      <a class="link-card lc-yt reveal" href="https://www.youtube.com/channel/UCbeoUS6m40X9Y3e9_BoFa2Q" target="_blank" rel="noopener">
+        <span class="lc-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></span>
+        <h3 class="lc-name">YouTube</h3>
+        <p class="lc-desc">Full wedding films, highlight reels and behind-the-edit videos.</p>
+        <span class="lc-foot"><span>Editor Sanju 1k channel</span><span class="lc-open">Watch <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>
+      <a class="link-card lc-ig reveal" href="https://www.instagram.com/sr_sanju.1k?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+        <span class="lc-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5A2 2 0 0 1 5.5 6.5h2l1.4-2h6.2l1.4 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h3 class="lc-name">Instagram</h3>
+        <p class="lc-desc">Latest reels, wedding stills and booking DMs.</p>
+        <span class="lc-foot"><span>@sr_sanju.1k</span><span class="lc-open">Follow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>
+      <a class="link-card lc-wa reveal" href="https://chat.whatsapp.com/G7OreUWXg05IBlj405fHMK?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+        <span class="lc-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/></svg></span>
+        <h3 class="lc-name">WhatsApp</h3>
+        <p class="lc-desc">Join the group for offers, open dates and new work.</p>
+        <span class="lc-foot"><span>Community group</span><span class="lc-open">Join <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-word" aria-hidden="true">Sanju 1k</p>
+    <div class="footer-in">
+      <span>© <span id="year">2026</span> Editor Sanju 1k · Video editor &amp; cinematic photographer</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://www.youtube.com/channel/UCbeoUS6m40X9Y3e9_BoFa2Q" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/sr_sanju.1k?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://chat.whatsapp.com/G7OreUWXg05IBlj405fHMK?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#home">Back to top</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<button class="studio-fab" id="studio-fab" type="button" hidden><span class="dot" aria-hidden="true"></span>Studio<span class="badge" id="fab-badge" hidden></span></button>
+
+<div class="studio" id="studio" hidden>
+  <div class="studio-scrim" id="studio-scrim"></div>
+  <div class="studio-panel" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+    <div class="studio-head">
+      <div>
+        <h2 id="studio-title">Studio</h2>
+        <p>Only people who can edit this site see this panel.</p>
+      </div>
+      <button class="icon-btn" id="studio-close" type="button" aria-label="Close Studio"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Studio sections">
+      <button class="tab" role="tab" type="button" id="tab-upload" data-tab="upload" aria-controls="tp-upload" aria-selected="true">Upload photos</button>
+      <button class="tab" role="tab" type="button" id="tab-manage" data-tab="manage" aria-controls="tp-manage" aria-selected="false">Manage albums</button>
+      <button class="tab" role="tab" type="button" id="tab-profile" data-tab="profile" aria-controls="tp-profile" aria-selected="false">Prices &amp; profile</button>
+    </div>
+    <div class="tp" id="tp-upload" role="tabpanel" aria-labelledby="tab-upload">
+      <label class="field"><span>Album name</span><input id="up-album" list="album-list" placeholder="e.g. Rahul &amp; Priya Wedding" autocomplete="off" maxlength="80"></label>
+      <datalist id="album-list"></datalist>
+      <label class="drop" id="drop">
+        <input class="vh" type="file" id="up-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Drop photos here or tap to choose</strong>
+        <span>JPG, PNG, WebP or GIF · up to 20 MB each</span>
+      </label>
+      <ul class="queue" id="queue"></ul>
+      <div class="studio-actions">
+        <button class="btn btn-primary" id="publish-up" type="button" disabled>Publish photos</button>
+        <span class="hint" id="up-hint">Photos appear on the website after you publish them.</span>
+      </div>
+    </div>
+    <div class="tp" id="tp-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
+      <p class="muted">Rename an album, or tap photos to mark them for removal. Nothing changes until you save.</p>
+      <div id="manage-list" class="queue"></div>
+      <div class="studio-actions">
+        <button class="btn btn-primary" id="manage-save" type="button" disabled>Save changes</button>
+        <span class="hint" id="manage-hint"></span>
+      </div>
+    </div>
+    <div class="tp" id="tp-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+      <h3 class="sub-h">Rate card</h3>
+      <div id="pf-services" class="queue"></div>
+      <h3 class="sub-h">About you</h3>
+      <label class="field"><span>Bio (leave an empty line between paragraphs)</span><textarea id="pf-bio" rows="8"></textarea></label>
+      <label class="field"><span>Details (one per line, Label: Value)</span><textarea id="pf-details" rows="7"></textarea></label>
+      <div class="studio-actions">
+        <button class="btn btn-primary" id="profile-save" type="button">Save &amp; publish</button>
+      </div>
+    </div>
+    <p class="studio-status" id="studio-status" aria-live="polite">Ready.</p>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb-top">
+    <div class="lb-info"><span class="lb-count" id="lb-count"></span><span class="lb-album" id="lb-album"></span></div>
+    <button class="icon-btn" id="lb-close" type="button" aria-label="Close viewer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bottom">
+    <button class="icon-btn" id="lb-prev" type="button" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="lb-hint" id="lb-hint">Swipe or use the arrow keys</p>
+    <button class="btn btn-sm btn-primary" id="lb-dl" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</button>
+    <button class="icon-btn" id="lb-next" type="button" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</script>
+<script type="application/json" id="site-data">{"v":1,"profile":{"bio":"I'm Sanju, the editor and cinematic photographer behind Editor Sanju 1k. I turn wedding days, couple shoots and everyday moments into films and photos that feel like cinema.\n\nOn set I work with a sharp eye for light and exposure. In the edit I handle everything myself: colour grading, sound, pacing and the small cuts that make a story land. From a full wedding film to a 30-second reel, you work with one person who cares about every frame, from the first shot to the final export.","details":[["Name","Sanju (SR Sanju)"],["Work","Video editor, cinematic photographer, camera operator"],["Speciality","Wedding films, pre-wedding shoots, reels"],["Edit suite","Premiere Pro, After Effects, DaVinci Resolve, Lightroom"],["Bookings","Weddings and events across India"],["Instagram","@sr_sanju.1k"]]},"services":[{"id":"wedding-edit","group":"post","name":"Wedding Edit","price":11999,"unit":"per wedding","blurb":"Your wedding footage turned into a film you will want to watch again and again.","includes":["Cinematic highlight film, 4 to 6 minutes","60-second teaser reel for Instagram","Full-length wedding film","Colour grading, music sync and 2 revisions"],"delivery":"15–20 days"},{"id":"wedding-shoot","group":"set","name":"Wedding Shoot","price":29999,"unit":"per day","blurb":"Complete cinematic coverage of your wedding day, with video and photos covered by a two-person crew.","includes":["Cinematic video and candid photography","2-person crew with 4K cameras and gimbal","Any one function: haldi, mehendi, wedding or reception","All raw photos and footage handed over"],"delivery":"Raw files in 3 days"},{"id":"video-editing","group":"post","name":"Video Editing","price":1499,"unit":"per video, up to 10 min","blurb":"Clean, well-paced edits for YouTube, events, brands and personal projects.","includes":["Cuts, transitions and pacing","Colour correction and sound clean-up","Titles, subtitles and lower-thirds","2 rounds of revisions"],"delivery":"3–5 days"},{"id":"photo-editing","group":"post","name":"Photo Editing","price":49,"unit":"per photo","blurb":"Consistent colour and careful retouching for wedding, portrait and product photos.","includes":["Colour grading in one consistent look","Skin retouch and blemish removal","Background clean-up and straightening","Bulk orders of 100+ photos at ₹35 each"],"delivery":"2–4 days"},{"id":"cinematic-photographer","group":"set","name":"Cinematic Photographer","price":9999,"unit":"per shoot","blurb":"Pre-wedding, couple, maternity and portrait shoots, lit and framed like stills from a film.","includes":["Up to 4 hours across 2 locations","Posing and mood direction on set","50 colour-graded cinematic photos","All original photos included"],"delivery":"7 days"},{"id":"reel-edit","group":"post","name":"Reel Edit","price":499,"unit":"per reel, up to 60 s","blurb":"Scroll-stopping reels for Instagram and YouTube Shorts, cut to the beat.","includes":["Beat-synced cuts and trending transitions","Captions and text animation","Cinematic colour grade","1 revision · 10-reel pack for ₹3,999"],"delivery":"24–48 hours"},{"id":"camera-exposing","group":"set","name":"Camera Exposing","price":3999,"unit":"per day","blurb":"Hire me as your camera operator. I control exposure, focus and white balance so every shot is clean in the edit.","includes":["Manual exposure: aperture, shutter and ISO","Focus pulling and smooth gimbal moves","LOG / flat profile shooting for grading","Up to 8 hours on set · camera kit on request"],"delivery":"Footage handed over the same day"}],"photos":[]}</script>
+<script id="site-main">
+(() => {
+  'use strict';
+
+  const MAIN = document.currentScript;
+  const byId = (id) => document.getElementById(id);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* Canonical page source, kept so the page can publish a new version of itself. */
+  const SRC = {
+    css: byId('site-css') ? byId('site-css').textContent : '',
+    markup: byId('site-markup') ? byId('site-markup').textContent : '',
+    main: MAIN ? MAIN.textContent : ''
+  };
+  const SKELETON = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+  const HEAD_TOP = '<title>Editor Sanju 1k</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="Editor Sanju 1k: wedding films, cinematic photography, reels, video and photo editing."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">\n';
+  const END_SCRIPT = '<' + '/script>';
+
+  function buildDoc(data) {
+    const json = JSON.stringify(data).replace(/</g, '\\u003c');
+    return SKELETON + HEAD_TOP +
+      '<style id="site-css">' + SRC.css + '</style>\n' +
+      '<div id="app"></div>\n' +
+      '<script type="text/html" id="site-markup">' + SRC.markup + END_SCRIPT + '\n' +
+      '<script type="application/json" id="site-data">' + json + END_SCRIPT + '\n' +
+      '<script id="site-main">' + SRC.main + END_SCRIPT + '\n' +
+      '</body></html>';
+  }
+
+  /* ---------- helpers ---------- */
+  const STORE = 'sanju1k:';
+  const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+  const MAX_BYTES = 20 * 1024 * 1024;
+  const okId = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(s);
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+  const inr = (n) => inrFmt.format(Math.max(0, Number(n) || 0));
+  const pad = (n) => String(n).padStart(2, '0');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  function store(kind, key, val) {
+    try {
+      const s = kind === 'session' ? window.sessionStorage : window.localStorage;
+      if (val === undefined) { const v = s.getItem(STORE + key); return v ? JSON.parse(v) : null; }
+      if (val === null) s.removeItem(STORE + key); else s.setItem(STORE + key, JSON.stringify(val));
+    } catch (e) { /* storage unavailable: ignore */ }
+    return null;
+  }
+  const ss = (k, v) => store('session', k, v);
+  const ls = (k, v) => store('local', k, v);
+
+  const capP = (name) => {
+    try {
+      if (window.claude && typeof window.claude.use === 'function') return Promise.resolve(window.claude.use(name)).catch(() => null);
+    } catch (e) { /* no runtime */ }
+    return Promise.resolve(null);
+  };
+
+  /* ---------- data ---------- */
+  function validPhoto(p) { return !!(p && okId(p.id) && okId(p.thumb) && typeof p.album === 'string' && p.album.trim()); }
+  let DATA = null;
+  try { DATA = JSON.parse(byId('site-data').textContent); } catch (e) { DATA = null; }
+  if (!DATA || typeof DATA !== 'object') DATA = {};
+  DATA.v = 1;
+  DATA.profile = DATA.profile && typeof DATA.profile === 'object' ? DATA.profile : {};
+  if (typeof DATA.profile.bio !== 'string') DATA.profile.bio = '';
+  if (!Array.isArray(DATA.profile.details)) DATA.profile.details = [];
+  DATA.services = Array.isArray(DATA.services) ? DATA.services.filter((s) => s && typeof s.id === 'string') : [];
+  DATA.photos = Array.isArray(DATA.photos) ? DATA.photos.filter(validPhoto) : [];
+
+  /* ---------- mount ---------- */
+  byId('app').innerHTML = SRC.markup;
+
+  const ICON_DL = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- toasts ---------- */
+  function toast(msg, kind) {
+    const box = byId('toasts');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+    box.appendChild(el);
+    while (box.children.length > 3) box.firstElementChild.remove();
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, kind === 'err' ? 6000 : 4200);
+  }
+
+  /* ---------- profile ---------- */
+  function renderProfile() {
+    const paras = DATA.profile.bio.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+    byId('bio').innerHTML = paras.map((p) => '<p>' + esc(p) + '</p>').join('');
+    byId('details').innerHTML = DATA.profile.details
+      .filter((d) => Array.isArray(d) && d[0])
+      .map((d) => '<div class="slate-row"><dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1] || '') + '</dd></div>')
+      .join('');
+    const d = new Date();
+    byId('slate-date').textContent = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2);
+    byId('year').textContent = String(d.getFullYear());
+  }
+
+  /* ---------- quote state ---------- */
+  let quote = ls('quote') || {};
+  function cleanQuote() {
+    const ids = new Set(DATA.services.map((s) => s.id));
+    const out = {};
+    Object.keys(quote || {}).forEach((k) => {
+      const n = Math.min(99, Math.max(0, parseInt(quote[k], 10) || 0));
+      if (ids.has(k) && n > 0) out[k] = n;
+    });
+    quote = out;
+  }
+  cleanQuote();
+
+  /* ---------- rate card ---------- */
+  function rateCard(s) {
+    const q = quote[s.id] || 0;
+    return '<article class="rate reveal" data-id="' + esc(s.id) + '">' +
+      '<h4 class="rate-name">' + esc(s.name) + '</h4>' +
+      '<p class="rate-blurb">' + esc(s.blurb) + '</p>' +
+      '<div class="rate-price"><span class="from">Starting at</span><strong>' + esc(inr(s.price)) + '</strong><span class="unit">' + esc(s.unit) + '</span></div>' +
+      '<ul class="rate-list">' + (Array.isArray(s.includes) ? s.includes : []).map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>' +
+      '<div class="rate-foot"><span class="delivery">Delivery · ' + esc(s.delivery) + '</span>' +
+      '<button class="btn btn-sm btn-outline add-q' + (q ? ' added' : '') + '" type="button" data-add="' + esc(s.id) + '">' + (q ? 'Added × ' + q : 'Add to quote') + '</button></div>' +
+      '</article>';
+  }
+  function renderRates() {
+    byId('rates-set').innerHTML = DATA.services.filter((s) => s.group === 'set').map(rateCard).join('');
+    byId('rates-post').innerHTML = DATA.services.filter((s) => s.group !== 'set').map(rateCard).join('');
+  }
+  function syncRateButtons() {
+    $$('[data-add]').forEach((b) => {
+      const q = quote[b.getAttribute('data-add')] || 0;
+      b.classList.toggle('added', q > 0);
+      b.textContent = q ? 'Added × ' + q : 'Add to quote';
+    });
+  }
+  byId('rates').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add]');
+    if (!b) return;
+    const id = b.getAttribute('data-add');
+    const s = DATA.services.find((x) => x.id === id);
+    if (!s) return;
+    quote[id] = Math.min(99, (quote[id] || 0) + 1);
+    renderQuote();
+    toast(s.name + ' added to your quote.', 'ok');
+  });
+
+  /* ---------- quote builder ---------- */
+  const form = ls('qform') || {};
+  ['q-name', 'q-date', 'q-city'].forEach((id) => { if (typeof form[id] === 'string') byId(id).value = form[id]; });
+
+  function fmtDate(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return '';
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function quoteTotal() { return DATA.services.reduce((t, s) => t + (quote[s.id] || 0) * (Number(s.price) || 0), 0); }
+  function buildEnquiry() {
+    const lines = DATA.services.filter((s) => quote[s.id] > 0);
+    const name = byId('q-name').value.trim();
+    const date = fmtDate(byId('q-date').value);
+    const city = byId('q-city').value.trim();
+    const out = ['Hi Sanju, I found you on the Editor Sanju 1k website and would like to book.', ''];
+    out.push('Name: ' + (name || '—'));
+    out.push('Event date: ' + (date || '—'));
+    out.push('City / venue: ' + (city || '—'));
+    out.push('');
+    out.push('Services:');
+    if (lines.length) lines.forEach((s) => out.push('• ' + s.name + ' × ' + quote[s.id] + ' (' + s.unit + '): ' + inr(s.price * quote[s.id])));
+    else out.push('• (not chosen yet)');
+    out.push('');
+    out.push('Estimated total: ' + inr(quoteTotal()));
+    return out.join('\n');
+  }
+  function renderQuote() {
+    cleanQuote();
+    byId('q-list').innerHTML = DATA.services.map((s) => {
+      const q = quote[s.id] || 0;
+      return '<div class="q-row' + (q ? ' on' : '') + '">' +
+        '<div class="q-info"><span class="q-name">' + esc(s.name) + '</span><span class="q-price">' + esc(inr(s.price)) + ' · ' + esc(s.unit) + '</span></div>' +
+        '<div class="stepper" role="group" aria-label="' + esc(s.name) + ' quantity">' +
+        '<button type="button" data-step="-1" data-id="' + esc(s.id) + '" aria-label="Remove one ' + esc(s.name) + '">−</button>' +
+        '<output>' + q + '</output>' +
+        '<button type="button" data-step="1" data-id="' + esc(s.id) + '" aria-label="Add one ' + esc(s.name) + '">+</button>' +
+        '</div></div>';
+    }).join('');
+    const lines = DATA.services.filter((s) => quote[s.id] > 0);
+    byId('q-lines').innerHTML = lines.length
+      ? lines.map((s) => '<li><span>' + esc(s.name) + ' × ' + quote[s.id] + '</span><span>' + esc(inr(s.price * quote[s.id])) + '</span></li>').join('')
+      : '<li class="q-empty">Nothing added yet. Use the + buttons or “Add to quote” on the rate card.</li>';
+    byId('q-total').textContent = inr(quoteTotal());
+    byId('q-text').value = buildEnquiry();
+    syncRateButtons();
+    ls('quote', quote);
+  }
+  byId('q-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-step]');
+    if (!b) return;
+    const id = b.getAttribute('data-id');
+    quote[id] = Math.min(99, Math.max(0, (quote[id] || 0) + parseInt(b.getAttribute('data-step'), 10)));
+    renderQuote();
+    const again = $('[data-step="' + b.getAttribute('data-step') + '"][data-id="' + CSS.escape(id) + '"]', byId('q-list'));
+    if (again) again.focus();
+  });
+  ['q-name', 'q-date', 'q-city'].forEach((id) => byId(id).addEventListener('input', () => {
+    byId('q-text').value = buildEnquiry();
+    ls('qform', { 'q-name': byId('q-name').value, 'q-date': byId('q-date').value, 'q-city': byId('q-city').value });
+  }));
+  byId('q-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = buildEnquiry();
+    const box = byId('q-text');
+    box.value = text;
+    const fallback = () => { box.focus(); box.select(); toast('Copy blocked here. The message is selected: press Ctrl+C, or long-press and tap Copy.', 'err'); };
+    try {
+      navigator.clipboard.writeText(text).then(() => toast('Enquiry copied. Paste it in your Instagram or WhatsApp message.', 'ok'), fallback);
+    } catch (err) { fallback(); }
+  });
+  byId('q-clear').addEventListener('click', () => { quote = {}; renderQuote(); toast('Estimate cleared.'); });
+
+  /* ---------- gallery ---------- */
+  let album = null; /* null = all photos */
+  function albumCounts() { const m = new Map(); DATA.photos.forEach((p) => m.set(p.album, (m.get(p.album) || 0) + 1)); return m; }
+  function shown() { return album === null ? DATA.photos : DATA.photos.filter((p) => p.album === album); }
+  function renderGallery() {
+    const counts = albumCounts();
+    if (album !== null && !counts.has(album)) album = null;
+    const chips = byId('album-chips'), grid = byId('photo-grid'), bar = byId('album-bar'), empty = byId('gallery-empty');
+    if (!DATA.photos.length) { chips.hidden = true; bar.hidden = true; grid.innerHTML = ''; empty.hidden = false; return; }
+    empty.hidden = true; chips.hidden = false; bar.hidden = false;
+    let html = '<button class="chip-btn" type="button" data-all="1" aria-pressed="' + (album === null) + '">All photos<span class="n">' + DATA.photos.length + '</span></button>';
+    let i = 0;
+    counts.forEach((n, name) => {
+      html += '<button class="chip-btn" type="button" data-album-i="' + (i++) + '" aria-pressed="' + (album === name) + '">' + esc(name) + '<span class="n">' + n + '</span></button>';
+    });
+    chips.innerHTML = html;
+    const list = shown();
+    byId('album-meta').innerHTML = '<b>' + esc(album === null ? 'All photos' : album) + '</b>' + list.length + (list.length === 1 ? ' photo' : ' photos');
+    byId('zip-btn').textContent = album === null ? 'Download all (ZIP)' : 'Download album (ZIP)';
+    grid.innerHTML = list.map((p, n) => {
+      const w = Math.max(1, Math.round(Number(p.w)) || 3), h = Math.max(1, Math.round(Number(p.h)) || 2);
+      return '<figure class="ph">' +
+        '<button class="ph-open" type="button" data-open="' + n + '" aria-label="Open photo ' + (n + 1) + ' from ' + esc(p.album) + '">' +
+        '<img src="/_blob/' + p.thumb + '" alt="" loading="lazy" decoding="async" width="' + w + '" height="' + h + '"></button>' +
+        '<figcaption class="ph-cap"><span>' + esc(p.album) + '</span>' +
+        '<button class="icon-btn ph-dl" type="button" data-dl="' + n + '" aria-label="Download photo ' + (n + 1) + '">' + ICON_DL + '</button></figcaption>' +
+        '</figure>';
+    }).join('');
+    $$('img', grid).forEach((img) => img.addEventListener('error', () => { const f = img.closest('.ph'); if (f) f.classList.add('broken'); }, { once: true }));
+  }
+  byId('album-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip-btn');
+    if (!b) return;
+    if (b.hasAttribute('data-all')) album = null;
+    else album = Array.from(albumCounts().keys())[parseInt(b.getAttribute('data-album-i'), 10)] || null;
+    renderGallery();
+  });
+  byId('photo-grid').addEventListener('click', (e) => {
+    const dl = e.target.closest('[data-dl]');
+    if (dl) { const i = +dl.getAttribute('data-dl'); const p = shown()[i]; if (p) downloadPhoto(p, i, dl); return; }
+    const op = e.target.closest('[data-open]');
+    if (op) openLB(shown(), +op.getAttribute('data-open'), op);
+  });
+
+  /* ---------- downloads ---------- */
+  const downloadsP = capP('downloads');
+  function slug(s) {
+    return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s_-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  }
+  function fileNameFor(p, i) {
+    const ext = ALLOWED[p.type] || 'jpg';
+    const base = slug(String(p.name || '').replace(/\.[^.]+$/, '')) || 'photo-' + (i + 1);
+    return (slug(p.album) || 'sanju-1k') + '-' + base + '.' + ext;
+  }
+  function busy(el, on) { if (!el) return; el.classList.toggle('is-busy', on); el.disabled = on; }
+  function dlError(e, isZip) {
+    const code = e && e.code;
+    const msg = {
+      declined: 'Download cancelled.',
+      rate_limited: 'Another download is waiting for your OK. Finish that one first.',
+      rejected_extension: isZip ? 'ZIP downloads are not available here. Download photos one by one instead.' : 'This file type cannot be downloaded here.',
+      extension_not_enabled: isZip ? 'ZIP downloads are switched off here. Download photos one by one instead.' : 'This file type is switched off here.',
+      too_large: 'This is too large to save as one file. Download the photos one by one.',
+      host_unavailable: 'This app cannot save files. Open the website in a browser or on a computer to download.',
+      fetch_failed: 'The photo could not be loaded. Check your connection and try again.',
+      zip_load: 'The ZIP tool could not load. Check your connection, or download photos one by one.'
+    }[code] || 'Downloads are not available in this view. Open the photo, then long-press or right-click it to save.';
+    toast(msg, code === 'declined' ? '' : 'err');
+  }
+  async function getBlob(p) {
+    const res = await fetch('/_blob/' + p.id);
+    if (!res.ok) throw { code: 'fetch_failed' };
+    return res.blob();
+  }
+  async function downloadPhoto(p, i, btn) {
+    const dl = await downloadsP;
+    if (!dl) { dlError(null, false); return; }
+    busy(btn, true);
+    try {
+      const blob = await getBlob(p);
+      const r = await dl.save({ filename: fileNameFor(p, i), data: blob });
+      if (r && r.status === 'saved') toast('Photo saved.', 'ok');
+    } catch (e) { dlError(e, false); }
+    finally { busy(btn, false); }
+  }
+  function loadJSZip() {
+    if (window.JSZip) return Promise.resolve(window.JSZip);
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.onload = () => (window.JSZip ? resolve(window.JSZip) : reject({ code: 'zip_load' }));
+      s.onerror = () => reject({ code: 'zip_load' });
+      document.head.appendChild(s);
+    });
+  }
+  byId('zip-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const list = shown().slice();
+    if (!list.length) return;
+    const dl = await downloadsP;
+    if (!dl) { dlError(null, true); return; }
+    const label = btn.textContent;
+    btn.disabled = true;
+    let missed = 0;
+    try {
+      btn.textContent = 'Preparing…';
+      const JSZip = await loadJSZip();
+      const zip = new JSZip();
+      const used = new Set();
+      for (let i = 0; i < list.length; i++) {
+        btn.textContent = 'Packing ' + (i + 1) + ' / ' + list.length;
+        let blob;
+        try { blob = await getBlob(list[i]); } catch (err) { missed++; continue; }
+        const name = fileNameFor(list[i], i);
+        const dot = name.lastIndexOf('.');
+        let final = name, k = 2;
+        while (used.has(final)) final = name.slice(0, dot) + '-' + (k++) + name.slice(dot);
+        used.add(final);
+        zip.file(final, blob);
+      }
+      if (missed === list.length) throw { code: 'fetch_failed' };
+      btn.textContent = 'Saving…';
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+      const r = await dl.save({ filename: (album === null ? 'editor-sanju-1k-photos' : (slug(album) || 'album')) + '.zip', data: blob });
+      if (r && r.status === 'saved') toast(missed ? 'ZIP saved. ' + missed + ' photo(s) could not be included.' : 'Album saved as a ZIP file.', 'ok');
+    } catch (err) { dlError(err, true); }
+    finally { btn.disabled = false; btn.textContent = label; }
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = byId('lightbox'), lbImg = byId('lb-img');
+  let lbList = [], lbIndex = 0, lbReturn = null;
+  function openLB(list, i, from) {
+    if (!list.length) return;
+    lbList = list; lbIndex = i; lbReturn = from || null;
+    lb.hidden = false;
+    document.body.classList.add('no-scroll');
+    showLB();
+    byId('lb-close').focus();
+  }
+  function closeLB() {
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    if (byId('studio').hidden) document.body.classList.remove('no-scroll');
+    if (lbReturn) lbReturn.focus();
+  }
+  function showLB() {
+    const p = lbList[lbIndex];
+    if (!p) return;
+    lbImg.src = '/_blob/' + p.thumb;
+    lbImg.alt = p.album + ', photo ' + (lbIndex + 1);
+    const full = new Image();
+    full.onload = () => { if (lbList[lbIndex] === p) lbImg.src = full.src; };
+    full.src = '/_blob/' + p.id;
+    byId('lb-count').textContent = pad(lbIndex + 1) + ' / ' + pad(lbList.length);
+    byId('lb-album').textContent = p.album;
+    byId('lb-prev').disabled = lbList.length < 2;
+    byId('lb-next').disabled = lbList.length < 2;
+  }
+  function stepLB(d) { if (lbList.length < 2) return; lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLB(); }
+  byId('lb-close').addEventListener('click', closeLB);
+  byId('lb-prev').addEventListener('click', () => stepLB(-1));
+  byId('lb-next').addEventListener('click', () => stepLB(1));
+  byId('lb-dl').addEventListener('click', (e) => { const p = lbList[lbIndex]; if (p) downloadPhoto(p, lbIndex, e.currentTarget); });
+  byId('lb-stage').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeLB(); });
+  let sx = null;
+  byId('lb-stage').addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  byId('lb-stage').addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1); });
+  downloadsP.then((dl) => { if (!dl) byId('lb-hint').textContent = 'Long-press or right-click the photo to save it'; });
+
+  /* ---------- header, nav, motion ---------- */
+  const topbar = byId('topbar'), nav = byId('nav'), menuBtn = byId('menu-btn');
+  const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('.nav a');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach((s) => spy.observe(s));
+  }
+
+  function initReveal() {
+    if (!('IntersectionObserver' in window) || reduced) { $$('.reveal').forEach((el) => el.classList.add('in')); return; }
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    $$('.reveal:not(.in)').forEach((el) => io.observe(el));
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.btn');
+    if (!b || b.disabled || reduced) return;
+    const r = b.getBoundingClientRect();
+    const d = Math.max(r.width, r.height) * 2.2;
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px';
+    s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    b.appendChild(s);
+    setTimeout(() => s.remove(), 650);
+  });
+
+  const tcEl = byId('timecode');
+  if (reduced) tcEl.textContent = '00:00:12:08';
+  else {
+    const t0 = performance.now();
+    let last = -1;
+    const loop = (now) => {
+      const fr = Math.floor((now - t0) / (1000 / 24));
+      if (fr !== last) {
+        last = fr;
+        tcEl.textContent = pad(Math.floor(fr / 86400) % 100) + ':' + pad(Math.floor(fr / 1440) % 60) + ':' + pad(Math.floor(fr / 24) % 60) + ':' + pad(fr % 24);
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  setTimeout(() => { const af = byId('af'); af.classList.add('lock'); af.textContent = 'AF lock'; }, reduced ? 0 : 1500);
+
+  document.addEventListener('keydown', (e) => {
+    if (!lb.hidden) {
+      if (e.key === 'Escape') closeLB();
+      else if (e.key === 'ArrowLeft') stepLB(-1);
+      else if (e.key === 'ArrowRight') stepLB(1);
+      return;
+    }
+    if (!byId('studio').hidden && e.key === 'Escape') { closeStudio(); return; }
+    if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
+  });
+
+  /* ---------- first render ---------- */
+  renderProfile();
+  renderRates();
+  renderGallery();
+  renderQuote();
+  initReveal();
+
+  /* =====================================================
+     Studio: only for people who can edit this artifact.
+     ===================================================== */
+  const assetsP = capP('assets');
+  const artifactP = capP('artifact');
+  let ASSETS = null;
+  let publishing = false;
+  const queue = [];
+  const removeSet = new Set();
+  const renames = {};
+  let manageNames = [];
+
+  function setStatus(t) { byId('studio-status').textContent = t; }
+  function openStudio(tab) {
+    byId('studio').hidden = false;
+    document.body.classList.add('no-scroll');
+    selectTab(tab || 'upload');
+    byId('studio-close').focus();
+  }
+  function closeStudio() {
+    byId('studio').hidden = true;
+    if (lb.hidden) document.body.classList.remove('no-scroll');
+    byId('studio-fab').focus();
+  }
+  function selectTab(name) {
+    $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === name)));
+    ['upload', 'manage', 'profile'].forEach((n) => { byId('tp-' + n).hidden = n !== name; });
+    if (name === 'manage') renderManage();
+    if (name === 'profile') renderProfileForm();
+  }
+
+  function stashPending() { ss('pending', queue.filter((i) => i.status === 'ready').map((i) => i.photo)); }
+  function renderAlbumList() { byId('album-list').innerHTML = Array.from(albumCounts().keys()).map((n) => '<option value="' + esc(n) + '"></option>').join(''); }
+
+  function renderQueue() {
+    const ul = byId('queue');
+    ul.innerHTML = queue.map((it) => {
+      let st = '', cls = '', act = '';
+      if (it.status === 'queued') { st = 'Waiting…'; cls = 'busy'; }
+      else if (it.status === 'uploading') { st = 'Uploading…'; cls = 'busy'; }
+      else if (it.status === 'ready') { st = 'Ready · ' + it.album; cls = 'ok'; act = '<button class="mini" type="button" data-rm="' + it.key + '">Remove</button>'; }
+      else { st = it.error || 'Upload failed.'; cls = 'err'; act = (it.file ? '<button class="mini" type="button" data-retry="' + it.key + '">Retry</button>' : '') + '<button class="mini" type="button" data-rm="' + it.key + '">Remove</button>'; }
+      return '<li class="q-item"><img src="' + esc(it.preview || '') + '" alt=""><div style="min-width:0"><div class="nm">' + esc(it.name) + '</div><div class="st ' + cls + '">' + esc(st) + '</div></div><div class="q-act">' + act + '</div></li>';
+    }).join('');
+    const ready = queue.filter((i) => i.status === 'ready').length;
+    const active = queue.some((i) => i.status === 'uploading' || i.status === 'queued');
+    const btn = byId('publish-up');
+    btn.disabled = !ready || active || publishing;
+    btn.textContent = ready ? 'Publish ' + ready + (ready === 1 ? ' photo' : ' photos') + ' to website' : 'Publish photos';
+    byId('up-hint').textContent = active ? 'Uploading. Keep this panel open.' : ready ? 'Everyone with the website link will see these once published.' : 'Photos appear on the website after you publish them.';
+    const badge = byId('fab-badge');
+    badge.hidden = !ready;
+    badge.textContent = String(ready);
+  }
+
+  function uploadMsg(code) {
+    return {
+      too_large: 'Over 20 MB. Export a smaller copy and try again.',
+      unsupported_type: 'File type not supported. Use JPG, PNG, WebP or GIF.',
+      quota_or_state: 'Storage is full. Remove old albums in Manage albums, then retry.',
+      rate_limited: 'Uploading too fast. Wait a moment, then retry.',
+      upstream_auth: 'Your sign-in expired. Reload the page and sign in again.',
+      store_unavailable: 'Storage is busy. Try again in a minute.',
+      not_granted: 'Uploading is not available in this view.',
+      capability_disabled: 'Uploading is not available in this view.',
+      capability_removed: 'Uploading is not available in this view.',
+      decode: 'This photo could not be read. Try exporting it again as JPG.'
+    }[code] || 'Upload failed. Check your connection and retry.';
+  }
+
+  function decodeImage(file) {
+    if (window.createImageBitmap) return createImageBitmap(file).catch(() => loadImg(file));
+    return loadImg(file);
+  }
+  function loadImg(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => { URL.revokeObjectURL(url); reject({ code: 'decode' }); };
+      img.src = url;
+    });
+  }
+  async function makeThumb(file) {
+    const src = await decodeImage(file);
+    const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    if (!w || !h) throw { code: 'decode' };
+    const scale = Math.min(1, 960 / Math.max(w, h));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * scale));
+    c.height = Math.max(1, Math.round(h * scale));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#1B212A';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    if (src.close) src.close();
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84));
+    if (!blob) throw { code: 'decode' };
+    return { w, h, blob };
+  }
+  async function withRetry(fn) {
+    try { return await fn(); }
+    catch (e) { if (e && e.code === 'store_unavailable') { await sleep(900); return fn(); } throw e; }
+  }
+  async function uploadOne(it) {
+    it.status = 'uploading'; renderQueue();
+    try {
+      const t = await makeThumb(it.file);
+      const full = await withRetry(() => ASSETS.upload(it.file, { type: it.file.type }));
+      let thumb;
+      try { thumb = await withRetry(() => ASSETS.upload(t.blob, { type: 'image/jpeg' })); }
+      catch (e) { ASSETS.delete(full.id).catch(() => {}); throw e; }
+      it.photo = { id: full.id, thumb: thumb.id, album: it.album, name: String(it.name).slice(0, 120), type: ALLOWED[full.contentType] ? full.contentType : it.file.type, w: t.w, h: t.h, added: Date.now() };
+      it.status = 'ready';
+      it.file = null;
+      stashPending();
+    } catch (e) {
+      it.status = 'error';
+      it.error = uploadMsg(e && e.code);
+      if (e && ['not_granted', 'capability_disabled', 'capability_removed'].includes(e.code)) it.file = null;
+    }
+    renderQueue();
+  }
+  let pumping = false;
+  async function pump() {
+    if (pumping) return;
+    pumping = true;
+    try {
+      let next;
+      while ((next = queue.find((i) => i.status === 'queued'))) await uploadOne(next);
+    } finally { pumping = false; renderQueue(); }
+  }
+  function addFiles(files) {
+    const albumName = byId('up-album').value.trim().slice(0, 80);
+    if (!albumName) { toast('Type an album name first, for example “Rahul & Priya Wedding”.', 'err'); byId('up-album').focus(); return; }
+    Array.from(files || []).forEach((f) => {
+      const it = { key: Math.random().toString(36).slice(2), name: f.name || 'photo', album: albumName, file: f, status: 'queued', preview: URL.createObjectURL(f) };
+      if (!ALLOWED[f.type]) { it.status = 'error'; it.error = 'Use JPG, PNG, WebP or GIF photos.'; it.file = null; }
+      else if (f.size > MAX_BYTES) { it.status = 'error'; it.error = 'Over 20 MB. Export a smaller copy and try again.'; it.file = null; }
+      queue.push(it);
+    });
+    renderQueue();
+    pump();
+  }
+
+  /* Publishing: the page writes a new version of itself with the updated data. */
+  async function publishData(next) {
+    if (publishing) return false;
+    const art = await artifactP;
+    if (!art) { toast('Saving is not available in this view. Open the website in Claude, signed in as its owner.', 'err'); return false; }
+    publishing = true;
+    $$('#publish-up, #manage-save, #profile-save').forEach((b) => { b.disabled = true; });
+    setStatus('Publishing…');
+    const html = buildDoc(next);
+    try {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await art.publish(html);
+          setStatus('Published. Reloading…');
+          toast('Published. The website is reloading with your changes.', 'ok');
+          return true;
+        } catch (e) {
+          const known = ['conflict', 'not_writer', 'not_declared', 'too_large', 'invalid_content', 'read_only_path', 'rate_limited', 'consent_required', 'not_granted', 'capability_disabled', 'capability_removed', 'transform_error'];
+          if (attempt === 0 && !(e && known.includes(e.code))) { await sleep(700 + Math.random() * 900); continue; }
+          throw e;
+        }
+      }
+    } catch (e) {
+      const code = e && e.code;
+      if (code === 'conflict') { setStatus('A newer version exists.'); toast('A newer version was saved elsewhere. Reloading to it now; any uploaded photos will still be waiting in Studio.', 'err'); }
+      else if (['not_writer', 'not_granted', 'consent_required', 'capability_disabled', 'capability_removed', 'not_declared', 'read_only_path'].includes(code)) { setStatus('Read-only view.'); toast('This view is read-only, so changes cannot be saved here.', 'err'); }
+      else if (code === 'too_large') { setStatus('Too large.'); toast('The website got too large to save. Remove some photos or shorten text, then try again.', 'err'); }
+      else if (code === 'rate_limited') { setStatus('Saving too often.'); toast('Saving too often. Wait a minute, then publish again.', 'err'); }
+      else { setStatus('Could not publish.'); toast('Publishing failed. Check your connection and try again.', 'err'); }
+      return false;
+    } finally {
+      publishing = false;
+      renderQueue();
+      updateManageBtn();
+      byId('profile-save').disabled = false;
+    }
+  }
+
+  byId('publish-up').addEventListener('click', async () => {
+    const ready = queue.filter((i) => i.status === 'ready').map((i) => i.photo);
+    if (!ready.length) return;
+    const next = clone(DATA);
+    const ids = new Set(ready.map((p) => p.id));
+    next.photos = ready.concat(next.photos.filter((p) => !ids.has(p.id)));
+    stashPending();
+    await publishData(next);
+  });
+
+  /* Manage albums */
+  function changeCount() {
+    let n = removeSet.size;
+    Object.keys(renames).forEach((k) => { const v = (renames[k] || '').trim(); if (v && v !== k) n++; });
+    return n;
+  }
+  function updateManageBtn() {
+    const n = changeCount();
+    const btn = byId('manage-save');
+    btn.disabled = !n || publishing;
+    btn.textContent = n ? 'Save ' + n + (n === 1 ? ' change' : ' changes') : 'Save changes';
+    byId('manage-hint').textContent = removeSet.size ? removeSet.size + ' photo(s) will be deleted for good.' : '';
+  }
+  function renderManage() {
+    const counts = albumCounts();
+    manageNames = Array.from(counts.keys());
+    const box = byId('manage-list');
+    if (!manageNames.length) { box.innerHTML = '<p class="muted">No published photos yet. Upload an album first.</p>'; updateManageBtn(); return; }
+    box.innerHTML = manageNames.map((name, ai) => {
+      const photos = DATA.photos.filter((p) => p.album === name);
+      const allOn = photos.every((p) => removeSet.has(p.id));
+      return '<div class="m-album">' +
+        '<div class="m-head"><label class="field"><span>Album name · ' + photos.length + ' photos</span><input id="m-name-' + ai + '" data-rename="' + ai + '" maxlength="80" value="' + esc(renames[name] != null ? renames[name] : name) + '"></label>' +
+        '<button class="mini" type="button" data-rm-album="' + ai + '">' + (allOn ? 'Keep album' : 'Remove album') + '</button></div>' +
+        '<div class="m-thumbs">' + photos.map((p) => '<button class="m-th" type="button" data-toggle="' + esc(p.id) + '" aria-pressed="' + removeSet.has(p.id) + '" aria-label="Mark photo for removal"><img src="/_blob/' + p.thumb + '" alt="" loading="lazy"></button>').join('') + '</div>' +
+        '</div>';
+    }).join('');
+    updateManageBtn();
+  }
+  byId('manage-list').addEventListener('input', (e) => {
+    const inp = e.target.closest('[data-rename]');
+    if (!inp) return;
+    renames[manageNames[+inp.getAttribute('data-rename')]] = inp.value;
+    updateManageBtn();
+  });
+  byId('manage-list').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-toggle]');
+    if (t) {
+      const id = t.getAttribute('data-toggle');
+      if (removeSet.has(id)) removeSet.delete(id); else removeSet.add(id);
+      t.setAttribute('aria-pressed', String(removeSet.has(id)));
+      updateManageBtn();
+      return;
+    }
+    const a = e.target.closest('[data-rm-album]');
+    if (a) {
+      const name = manageNames[+a.getAttribute('data-rm-album')];
+      const photos = DATA.photos.filter((p) => p.album === name);
+      const allOn = photos.every((p) => removeSet.has(p.id));
+      photos.forEach((p) => { if (allOn) removeSet.delete(p.id); else removeSet.add(p.id); });
+      renderManage();
+    }
+  });
+  byId('manage-save').addEventListener('click', async () => {
+    const next = clone(DATA);
+    const toDelete = [];
+    next.photos = next.photos.filter((p) => {
+      if (removeSet.has(p.id)) { toDelete.push(p.id, p.thumb); return false; }
+      return true;
+    }).map((p) => {
+      const r = (renames[p.album] || '').trim().slice(0, 80);
+      if (r && r !== p.album) p.album = r;
+      return p;
+    });
+    ss('delete', toDelete);
+    await publishData(next);
+  });
+
+  /* Prices & profile */
+  function renderProfileForm() {
+    byId('pf-services').innerHTML = DATA.services.map((s, i) =>
+      '<details class="pf-svc"><summary><span>' + esc(s.name) + '</span><span class="mono">' + esc(inr(s.price)) + '</span></summary>' +
+      '<div class="pf-grid">' +
+      '<label class="field"><span>Price (₹)</span><input id="pf-price-' + i + '" type="number" min="0" step="1" inputmode="numeric" value="' + (parseInt(s.price, 10) || 0) + '"></label>' +
+      '<label class="field"><span>Unit</span><input id="pf-unit-' + i + '" maxlength="40" value="' + esc(s.unit) + '"></label>' +
+      '<label class="field full"><span>Delivery time</span><input id="pf-del-' + i + '" maxlength="60" value="' + esc(s.delivery) + '"></label>' +
+      '<label class="field full"><span>Short description</span><textarea id="pf-blurb-' + i + '" rows="2" maxlength="240">' + esc(s.blurb) + '</textarea></label>' +
+      '<label class="field full"><span>What is included (one per line)</span><textarea id="pf-inc-' + i + '" rows="4">' + esc((s.includes || []).join('\n')) + '</textarea></label>' +
+      '</div></details>').join('');
+    byId('pf-bio').value = DATA.profile.bio;
+    byId('pf-details').value = DATA.profile.details.filter((d) => Array.isArray(d)).map((d) => d[0] + ': ' + (d[1] || '')).join('\n');
+  }
+  byId('profile-save').addEventListener('click', async () => {
+    const next = clone(DATA);
+    const val = (id) => (byId(id) ? byId(id).value.trim() : '');
+    next.services.forEach((s, i) => {
+      if (!byId('pf-price-' + i)) return;
+      const pr = parseInt(byId('pf-price-' + i).value, 10);
+      if (Number.isFinite(pr) && pr >= 0) s.price = Math.min(pr, 99999999);
+      s.unit = val('pf-unit-' + i) || s.unit;
+      s.delivery = val('pf-del-' + i) || s.delivery;
+      s.blurb = val('pf-blurb-' + i) || s.blurb;
+      const inc = byId('pf-inc-' + i).value.split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 8);
+      if (inc.length) s.includes = inc;
+    });
+    next.profile.bio = byId('pf-bio').value.trim().slice(0, 3000);
+    next.profile.details = byId('pf-details').value.split('\n').map((l) => {
+      const k = l.indexOf(':');
+      return k > 0 ? [l.slice(0, k).trim().slice(0, 40), l.slice(k + 1).trim().slice(0, 160)] : null;
+    }).filter((d) => d && d[0]).slice(0, 12);
+    await publishData(next);
+  });
+
+  /* Studio wiring */
+  byId('studio-fab').addEventListener('click', () => openStudio('upload'));
+  byId('empty-studio').addEventListener('click', () => openStudio('upload'));
+  byId('studio-close').addEventListener('click', closeStudio);
+  byId('studio-scrim').addEventListener('click', closeStudio);
+  $$('.tab').forEach((t) => t.addEventListener('click', () => selectTab(t.getAttribute('data-tab'))));
+  byId('up-files').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+  const drop = byId('drop');
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+  byId('queue').addEventListener('click', async (e) => {
+    const r = e.target.closest('[data-retry]');
+    if (r) { const it = queue.find((i) => i.key === r.getAttribute('data-retry')); if (it && it.file) { it.status = 'queued'; it.error = ''; renderQueue(); pump(); } return; }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) {
+      const idx = queue.findIndex((i) => i.key === rm.getAttribute('data-rm'));
+      if (idx < 0) return;
+      const it = queue[idx];
+      queue.splice(idx, 1);
+      if (it.photo && ASSETS) { ASSETS.delete(it.photo.id).catch(() => {}); ASSETS.delete(it.photo.thumb).catch(() => {}); }
+      stashPending();
+      renderQueue();
+    }
+  });
+
+  assetsP.then(async (a) => {
+    if (!a) return;
+    ASSETS = a;
+    byId('studio-fab').hidden = false;
+    byId('empty-owner').hidden = false;
+    renderAlbumList();
+    const referenced = new Set();
+    DATA.photos.forEach((p) => { referenced.add(p.id); referenced.add(p.thumb); });
+    const pending = ss('pending');
+    if (Array.isArray(pending)) {
+      const waiting = pending.filter((p) => validPhoto(p) && !referenced.has(p.id));
+      waiting.forEach((p) => queue.push({ key: Math.random().toString(36).slice(2), name: p.name || 'photo', album: p.album, status: 'ready', photo: p, preview: '/_blob/' + p.thumb }));
+      ss('pending', waiting.length ? waiting : null);
+      if (waiting.length) toast(waiting.length + ' uploaded photo(s) are waiting to be published. Open Studio to publish them.');
+    }
+    const del = ss('delete');
+    if (Array.isArray(del) && del.length) {
+      ss('delete', null);
+      for (const id of del) {
+        if (okId(id) && !referenced.has(id)) { try { await a.delete(id); } catch (e) { /* already gone or not allowed */ } }
+      }
+    }
+    renderQueue();
+  });
+})();
+</script>
+
+</body></html>
